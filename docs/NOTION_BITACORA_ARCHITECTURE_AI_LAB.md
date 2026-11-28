@@ -1,7 +1,7 @@
-# 🏛️ Architecture AI Lab — Bitácora de Proyecto & Control Editorial
+﻿# 🏛️ Architecture AI Lab — Bitácora de Proyecto & Control Editorial
 
 > **Laboratorio Digital de Investigación Empírica en Arquitectura, IA y Razonamiento Espacial**  
-> **Director & Curador:** Jorge Ludeña (ETSAM)  
+> **Director & Curador:** Jorge Ludeña  
 > **Socio Operativo:** Google Antigravity (Gemini 2.5 Pro)  
 > **Estado del Proyecto:** 🟢 EN PRODUCCIÓN (Publicado y Operativo)  
 > **Costo Recurrente:** **$0.00 USD / mes** (Netlify Free Tier + GitHub)
