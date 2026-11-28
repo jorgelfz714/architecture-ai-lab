@@ -7,89 +7,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="Hola, soy Jorge Ludeña, arquitecto especializado en diseño arquitectónico avanzado e Inteligencia Artificial para la Transformación e Innovación."
 >
   <section class="about-genesis">
-    <!-- HERO / SOBRE MÍ -->
-    <div class="ab-card ab-hero">
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-      <div class="ab-grid">
-        <div class="ab-col-label">
-          <span class="ab-eyebrow-muted">01 &middot; Perfil</span>
-          <span class="ab-eyebrow">Sobre mí</span>
+    <!-- ROW 1: BENTO SUPERIOR (PERFIL + LABORATORIO & CONTACTO) -->
+    <div class="ab-top-bento">
+      <!-- 01 · PERFIL -->
+      <div class="ab-card ab-hero">
+        <div class="ab-card-head">
+          <div class="ab-eyebrow-group">
+            <span class="ab-eyebrow-muted">01 &middot; Perfil</span>
+            <span class="ab-eyebrow">Sobre mí</span>
+          </div>
+          <span class="ab-tick" aria-hidden="true"></span>
         </div>
-        <div class="ab-col-body">
+
+        <div class="ab-hero-body">
           <h1 class="ab-title">Hola, soy Jorge Ludeña, arquitecto especializado en diseño arquitectónico avanzado e Inteligencia Artificial para la Transformación e Innovación.</h1>
           <p class="ab-lead">
             Este sitio reúne lo que voy comprobando en la práctica sobre dónde la IA aporta valor real en arquitectura. Hoy es posible delegar una parte importante del trabajo operativo, pero el verdadero aprovechamiento ocurre cuando conectas los modelos de IA con las herramientas, estándares y archivos que ya utilizas en un proyecto. Aquí documento cómo montar esos sistemas y qué resultados producen en el día a día.
           </p>
         </div>
       </div>
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-    </div>
 
-    <!-- SOBRE ARCHITECTURE AI LAB (Ice-Blue #DEE8EB) -->
-    <div class="ab-card ab-ice">
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-      <div class="ab-grid">
-        <div class="ab-col-label">
-          <span class="ab-eyebrow-muted">02 &middot; Laboratorio</span>
-          <span class="ab-eyebrow">Sobre Architecture AI Lab</span>
-        </div>
-        <div class="ab-col-body">
+      <!-- COLUMNA DERECHA: 02 · LABORATORIO + 04 · CONTACTO -->
+      <div class="ab-side-stack">
+        <!-- 02 · LABORATORIO (Ice-Blue #DEE8EB) -->
+        <div class="ab-card ab-ice">
+          <div class="ab-card-head">
+            <div class="ab-eyebrow-group">
+              <span class="ab-eyebrow-muted">02 &middot; Laboratorio</span>
+              <span class="ab-eyebrow">Sobre Architecture AI Lab</span>
+            </div>
+            <span class="ab-tick" aria-hidden="true"></span>
+          </div>
+
           <p class="ab-statement">
             Architecture AI Lab es un cuaderno de laboratorio digital y abierto dedicado a documentar qué herramientas de inteligencia artificial funcionan en arquitectura, cuáles fallan y cómo integrarlas en flujos de trabajo reales.
           </p>
         </div>
-      </div>
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-    </div>
 
-    <!-- POR DÓNDE EMPEZAR -->
-    <div class="ab-card">
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-      <div class="ab-grid">
-        <div class="ab-col-label">
-          <span class="ab-eyebrow-muted">03 &middot; Índice</span>
-          <span class="ab-eyebrow">Por dónde empezar</span>
-        </div>
-        <div class="ab-col-body">
-          <div class="ab-start-list">
-            <a href="/experiments" class="ab-start-row">
-              <div class="ab-start-head">
-                <span class="ab-start-name">Experiments</span>
-                <span class="ab-start-arrow">&rarr;</span>
-              </div>
-              <p class="ab-start-desc">Pruebas paso a paso con herramientas, prompts y flujos reales (incluyendo qué funcionó y qué falló).</p>
-            </a>
-
-            <a href="/resources" class="ab-start-row">
-              <div class="ab-start-head">
-                <span class="ab-start-name">Workflows</span>
-                <span class="ab-start-arrow">&rarr;</span>
-              </div>
-              <p class="ab-start-desc">Esquemas de trabajo que conectan software arquitectónico con agentes de IA.</p>
-            </a>
-
-            <a href="/work" class="ab-start-row">
-              <div class="ab-start-head">
-                <span class="ab-start-name">Tools</span>
-                <span class="ab-start-arrow">&rarr;</span>
-              </div>
-              <p class="ab-start-desc">Selección comentada de software, scripts y utilidades probadas en el laboratorio.</p>
-            </a>
+        <!-- 04 · CONTACTO -->
+        <div class="ab-card ab-contact">
+          <div class="ab-card-head">
+            <div class="ab-eyebrow-group">
+              <span class="ab-eyebrow-muted">04 &middot; Directo</span>
+              <span class="ab-eyebrow">Contacto</span>
+            </div>
+            <span class="ab-tick" aria-hidden="true"></span>
           </div>
-        </div>
-      </div>
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-    </div>
 
-    <!-- CONTACTO -->
-    <div class="ab-card">
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
-      <div class="ab-grid">
-        <div class="ab-col-label">
-          <span class="ab-eyebrow-muted">04 &middot; Directo</span>
-          <span class="ab-eyebrow">Contacto</span>
-        </div>
-        <div class="ab-col-body">
           <div class="ab-contact-rows">
             <a href="mailto:jorgelfz84@gmail.com" class="ab-contact-row">
               <span class="ab-contact-key">Email</span>
@@ -104,7 +68,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
       </div>
-      <div class="ab-ticks" aria-hidden="true"><span class="ab-tick"></span><span class="ab-tick"></span></div>
+    </div>
+
+    <!-- ROW 2: 03 · POR DÓNDE EMPEZAR (GRID HORIZONTAL 3 COLUMNAS) -->
+    <div class="ab-card ab-start">
+      <div class="ab-card-head">
+        <div class="ab-eyebrow-group">
+          <span class="ab-eyebrow-muted">03 &middot; Índice</span>
+          <span class="ab-eyebrow">Por dónde empezar</span>
+        </div>
+        <span class="ab-tick" aria-hidden="true"></span>
+      </div>
+
+      <div class="ab-start-grid">
+        <a href="/experiments" class="ab-start-col">
+          <div class="ab-start-head">
+            <span class="ab-start-name">Experiments</span>
+            <span class="ab-start-arrow">&rarr;</span>
+          </div>
+          <p class="ab-start-desc">Pruebas paso a paso con herramientas, prompts y flujos reales (incluyendo qué funcionó y qué falló).</p>
+        </a>
+
+        <a href="/resources" class="ab-start-col">
+          <div class="ab-start-head">
+            <span class="ab-start-name">Workflows</span>
+            <span class="ab-start-arrow">&rarr;</span>
+          </div>
+          <p class="ab-start-desc">Esquemas de trabajo que conectan software arquitectónico con agentes de IA.</p>
+        </a>
+
+        <a href="/work" class="ab-start-col">
+          <div class="ab-start-head">
+            <span class="ab-start-name">Tools</span>
+            <span class="ab-start-arrow">&rarr;</span>
+          </div>
+          <p class="ab-start-desc">Selección comentada de software, scripts y utilidades probadas en el laboratorio.</p>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -113,28 +113,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about-genesis {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 8px 0 24px;
+    gap: 12px;
+    padding: 4px 0 16px;
+  }
+
+  .ab-top-bento {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .ab-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .ab-card {
     background: #F6F6F4;
-    border-radius: 16px;
-    padding: 24px;
+    border-radius: 14px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
+  }
+
+  .ab-hero {
+    justify-content: space-between;
   }
 
   .ab-ice {
     background: #DEE8EB;
+    flex: 1;
   }
 
-  .ab-ticks {
+  .ab-card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    pointer-events: none;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(26, 29, 52, 0.1);
+  }
+
+  .ab-eyebrow-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ab-eyebrow-muted {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #7D808E;
+  }
+
+  .ab-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #1A1D34;
   }
 
   .ab-tick {
@@ -142,82 +182,67 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     width: 10px;
     height: 1px;
     background: #1A1D34;
-    opacity: 0.55;
+    opacity: 0.45;
   }
 
-  .ab-grid {
-    display: grid;
-    grid-template-columns: 1fr 2.2fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  .ab-col-label {
+  .ab-hero-body {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-  }
-
-  .ab-eyebrow-muted {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.656rem;
-    font-weight: 500;
-    color: #8A8A8A;
-  }
-
-  .ab-eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: #1A1D34;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
   }
 
   .ab-title {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    font-size: clamp(1.22rem, 1.75vw, 1.52rem);
     font-weight: 400;
-    letter-spacing: -0.045em;
-    line-height: 1.12;
+    letter-spacing: -0.035em;
+    line-height: 1.22;
     color: #1A1D34;
-    margin-bottom: 18px;
+    margin: 0;
   }
 
   .ab-lead {
-    font-size: 0.96rem;
-    line-height: 1.62;
+    font-size: 0.875rem;
+    line-height: 1.56;
     color: #4A4D5E;
-    max-width: 680px;
+    margin: 0;
   }
 
   .ab-statement {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    font-size: 0.94rem;
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.32;
+    letter-spacing: -0.02em;
+    line-height: 1.48;
     color: #1A1D34;
-    max-width: 720px;
+    margin: 0;
   }
 
-  .ab-start-list {
-    display: flex;
-    flex-direction: column;
+  /* 03 · POR DÓNDE EMPEZAR (3-COLUMN HORIZONTAL GRID) */
+  .ab-start-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  .ab-start-row {
+  .ab-start-col {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 16px 0;
-    border-top: 1px solid #CACACA;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(26, 29, 52, 0.08);
     text-decoration: none;
-    transition: padding-left 0.2s ease;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
-  .ab-start-row:last-child {
-    border-bottom: 1px solid #CACACA;
-  }
-  .ab-start-row:hover {
-    padding-left: 8px;
+
+  .ab-start-col:hover {
+    background: #FFFFFF;
+    border-color: rgba(26, 29, 52, 0.24);
+    transform: translateY(-2px);
   }
 
   .ab-start-head {
@@ -228,25 +253,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .ab-start-name {
     font-family: 'Inter', sans-serif;
-    font-size: 1.125rem;
-    font-weight: 400;
-    letter-spacing: -0.04em;
+    font-size: 0.98rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
     color: #1A1D34;
   }
 
   .ab-start-desc {
-    font-size: 0.875rem;
-    line-height: 1.48;
+    font-size: 0.81rem;
+    line-height: 1.44;
     color: #5C5F6E;
-    max-width: 620px;
+    margin: 0;
   }
 
   .ab-start-arrow {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: #1A1D34;
+    transition: transform 0.18s ease;
   }
 
+  .ab-start-col:hover .ab-start-arrow,
+  .ab-contact-row:hover .ab-start-arrow {
+    transform: translateX(3px);
+  }
+
+  /* 04 · CONTACTO COMPACTO */
   .ab-contact-rows {
     display: flex;
     flex-direction: column;
@@ -254,26 +286,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .ab-contact-row {
     display: grid;
-    grid-template-columns: 110px 1fr auto;
-    gap: 12px;
+    grid-template-columns: 76px 1fr auto;
+    gap: 10px;
     align-items: center;
-    padding: 14px 0;
-    border-top: 1px solid #CACACA;
+    padding: 9px 0;
+    border-top: 1px solid rgba(26, 29, 52, 0.12);
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: #1A1D34;
     text-decoration: none;
-    transition: padding-left 0.2s ease;
+    transition: padding-left 0.18s ease;
   }
+
+  .ab-contact-row:first-child {
+    border-top: none;
+    padding-top: 2px;
+  }
+
   .ab-contact-row:last-child {
-    border-bottom: 1px solid #CACACA;
+    padding-bottom: 2px;
   }
+
   .ab-contact-row:hover {
-    padding-left: 8px;
+    padding-left: 6px;
   }
 
   .ab-contact-key {
-    color: #8A8A8A;
+    color: #7D808E;
   }
 
   .ab-contact-val {
@@ -281,16 +320,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     word-break: break-word;
   }
 
-  @media (max-width: 768px) {
-    .ab-card {
-      padding: 18px;
-    }
-    .ab-grid {
+  @media (max-width: 860px) {
+    .ab-top-bento {
       grid-template-columns: 1fr;
-      gap: 14px;
+    }
+    .ab-start-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .ab-card {
+      padding: 16px;
     }
     .ab-contact-row {
-      grid-template-columns: 80px 1fr auto;
+      grid-template-columns: 68px 1fr auto;
       font-size: 0.72rem;
     }
   }
