@@ -238,13 +238,25 @@ const { className = '' } = Astro.props;
     // Store original text nodes once so switching back is lossless
     const originalTextNodes = new WeakMap();
 
+    function applyLangBlocks(targetLang) {
+      const blocks = document.querySelectorAll('[data-lang-block]');
+      if (!blocks.length) return false;
+      blocks.forEach((el) => {
+        const blockLang = el.getAttribute('data-lang-block');
+        const isMatch = blockLang === targetLang;
+        el.hidden = !isMatch;
+        el.setAttribute('aria-hidden', String(!isMatch));
+      });
+      return true;
+    }
+
     function applyNativeDictionary(targetLang) {
       const dict = targetLang === 'es' ? EN_TO_ES : ES_TO_EN;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent || parent.closest('#lang-switcher') || parent.closest('script') || parent.closest('style') || parent.closest('#google_translate_element')) continue;
+        if (!parent || parent.closest('#lang-switcher') || parent.closest('[data-lang-block]') || parent.closest('script') || parent.closest('style') || parent.closest('#google_translate_element')) continue;
         const raw = node.nodeValue;
         if (!raw || !raw.trim()) continue;
         if (!originalTextNodes.has(node)) {
@@ -343,8 +355,17 @@ const { className = '' } = Astro.props;
       localStorage.setItem(STORAGE_KEY, lang);
       updateSwitcherUI(lang);
 
+      // Layer 0: Native exact bilingual blocks (0ms, zero translation drift)
+      const hasNativeBlocks = applyLangBlocks(lang);
+
       // Layer 1: Instant native translation of UI & Home copy (0ms)
       applyNativeDictionary(lang);
+
+      // If page provides full native ES/EN blocks, do not invoke Google Translate
+      if (hasNativeBlocks) {
+        document.documentElement.lang = lang;
+        return;
+      }
 
       // Layer 2: Google Translate for full long-form articles & dynamic post titles
       if (lang === pageLang) {
@@ -381,6 +402,7 @@ const { className = '' } = Astro.props;
       }
       const activeLang = saved || pageLang;
       updateSwitcherUI(activeLang);
+      applyLangBlocks(activeLang);
 
       if (activeLang !== pageLang) {
         applyTranslation(activeLang, true);

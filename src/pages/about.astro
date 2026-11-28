@@ -3,107 +3,287 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Sobre mí"
-  description="Hola, soy Jorge Ludeña, arquitecto especializado en diseño arquitectónico avanzado e Inteligencia Artificial para la Transformación e Innovación."
+  title="About · Manifiesto"
+  description="Arquitectura & AI: Diseñar el futuro de la profesión. Manifiesto editorial, perfil de Jorge Ludeña y guía de inicio en Architecture AI Lab."
 >
-  <section class="about-genesis">
-    <!-- ROW 1: BENTO SUPERIOR (PERFIL + LABORATORIO & CONTACTO) -->
-    <div class="ab-top-bento">
-      <!-- 01 · PERFIL -->
-      <div class="ab-card ab-hero">
+  <section class="about-genesis notranslate" translate="no">
+    <!-- ============================================================
+         VERSIÓN EN ESPAÑOL (ES)
+         ============================================================ -->
+    <div class="ab-lang-view" data-lang-block="es">
+      <!-- BLOQUE 1: MANIFIESTO (CABECERA PROTAGONISTA) -->
+      <article class="ab-card ab-manifesto">
         <div class="ab-card-head">
           <div class="ab-eyebrow-group">
-            <span class="ab-eyebrow-muted">01 &middot; Perfil</span>
-            <span class="ab-eyebrow">Sobre mí</span>
+            <span class="ab-eyebrow-muted">00 &middot; Manifiesto</span>
+            <span class="ab-eyebrow">Architecture AI Lab</span>
           </div>
           <span class="ab-tick" aria-hidden="true"></span>
         </div>
 
-        <div class="ab-hero-body">
-          <h1 class="ab-title">Hola, soy Jorge Ludeña, arquitecto especializado en diseño arquitectónico avanzado e Inteligencia Artificial para la Transformación e Innovación.</h1>
-          <p class="ab-lead">
-            Este sitio reúne lo que voy comprobando en la práctica sobre dónde la IA aporta valor real en arquitectura. Hoy es posible delegar una parte importante del trabajo operativo, pero el verdadero aprovechamiento ocurre cuando conectas los modelos de IA con las herramientas, estándares y archivos que ya utilizas en un proyecto. Aquí documento cómo montar esos sistemas y qué resultados producen en el día a día.
-          </p>
+        <div class="ab-manifesto-body">
+          <h1 class="ab-manifesto-title">Arquitectura &amp; AI: Diseñar el futuro de la profesión</h1>
+
+          <div class="ab-manifesto-prose">
+            <p>
+              El desafío central de nuestra disciplina consiste hoy en diseñar el futuro mismo de la profesión antes que un edificio más. Los fundamentos de la arquitectura permanecen; lo que cambia es que el entorno tecnológico actual incorpora una inteligencia de naturaleza distinta, con una capacidad estadística y multiescalar ajena a la intuición humana, que obliga a replantear nuestros métodos de investigación, proyección y construcción.
+            </p>
+            <p>
+              Aprovechar esta lógica distinta exige rechazar el uso de la IA como adorno superficial o eslogan comercial vacío. Su aporte real aparece al abordar problemas espaciales complejos —organización, circulación, programa y escala territorial— mediante ciclos de trabajo divididos en etapas claras, donde el arquitecto interviene, evalúa, corrige y ajusta cada paso del modelo. Toda salida algorítmica constituye apenas materia prima que adquiere valor arquitectónico al arraigarse en el clima, la lógica constructiva y la realidad social de un lugar específico.
+            </p>
+            <p>
+              Sostener esta práctica exige <strong>pensamiento crítico</strong> y <strong>ética profesional</strong> como ejes de cada decisión. Integrar modelos computacionales en el proyecto libera capacidad intelectual para investigar con mayor rigor, siempre que declaremos con transparencia qué herramientas intervienen en el proceso, auditemos sus límites técnicos y asumamos la responsabilidad civil y autoral íntegra sobre una obra que solo se valida al resistir la materia, el clima y el uso real.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SEPARADOR EDITORIAL LIMPIO -->
+      <div class="ab-section-divider" aria-hidden="true">
+        <span class="ab-divider-label">Perfil &amp; Laboratorio</span>
+        <span class="ab-divider-rule"></span>
+      </div>
+
+      <!-- BLOQUES 2, 3 Y 5: BENTO COMPACTO -->
+      <div class="ab-top-bento">
+        <!-- BLOQUE 2: SOBRE MÍ -->
+        <div class="ab-card ab-hero">
+          <div class="ab-card-head">
+            <div class="ab-eyebrow-group">
+              <span class="ab-eyebrow-muted">01 &middot; Perfil</span>
+              <span class="ab-eyebrow">Sobre mí</span>
+            </div>
+            <span class="ab-tick" aria-hidden="true"></span>
+          </div>
+
+          <div class="ab-hero-body">
+            <p class="ab-profile-intro">
+              Hola, soy <strong>Jorge Ludeña</strong>, arquitecto especializado en diseño arquitectónico avanzado e Inteligencia Artificial para la Transformación e Innovación.
+            </p>
+            <p class="ab-lead">
+              Este sitio reúne lo que compruebo en la práctica sobre dónde la IA aporta valor real en arquitectura. Hoy podemos delegar una parte importante del trabajo operativo, y el mayor aprovechamiento ocurre al conectar los modelos de IA con las herramientas, estándares y archivos propios de cada proyecto. Aquí documento cómo montar esos sistemas y qué resultados producen en el día a día.
+            </p>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: BLOQUE 3 (LAB) + BLOQUE 5 (CONTACTO) -->
+        <div class="ab-side-stack">
+          <!-- BLOQUE 3: SOBRE ARCHITECTURE AI LAB -->
+          <div class="ab-card ab-ice">
+            <div class="ab-card-head">
+              <div class="ab-eyebrow-group">
+                <span class="ab-eyebrow-muted">02 &middot; Laboratorio</span>
+                <span class="ab-eyebrow">Sobre Architecture AI Lab</span>
+              </div>
+              <span class="ab-tick" aria-hidden="true"></span>
+            </div>
+
+            <p class="ab-statement">
+              <strong>Architecture AI Lab</strong> es un cuaderno de laboratorio digital y abierto dedicado a documentar qué herramientas de inteligencia artificial funcionan en arquitectura, cuáles fallan y cómo integrarlas en flujos de trabajo reales.
+            </p>
+          </div>
+
+          <!-- BLOQUE 5: CONTACTO -->
+          <div class="ab-card ab-contact">
+            <div class="ab-card-head">
+              <div class="ab-eyebrow-group">
+                <span class="ab-eyebrow-muted">04 &middot; Directo</span>
+                <span class="ab-eyebrow">Contacto</span>
+              </div>
+              <span class="ab-tick" aria-hidden="true"></span>
+            </div>
+
+            <div class="ab-contact-rows">
+              <a href="mailto:jorgelfz84@gmail.com" class="ab-contact-row">
+                <span class="ab-contact-key">Email</span>
+                <span class="ab-contact-val">jorgelfz84@gmail.com</span>
+                <span class="ab-start-arrow">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/jorgeludena/" target="_blank" rel="noopener noreferrer" class="ab-contact-row">
+                <span class="ab-contact-key">LinkedIn</span>
+                <span class="ab-contact-val">linkedin.com/in/jorgeludena</span>
+                <span class="ab-start-arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: 02 · LABORATORIO + 04 · CONTACTO -->
-      <div class="ab-side-stack">
-        <!-- 02 · LABORATORIO (Ice-Blue #DEE8EB) -->
-        <div class="ab-card ab-ice">
-          <div class="ab-card-head">
-            <div class="ab-eyebrow-group">
-              <span class="ab-eyebrow-muted">02 &middot; Laboratorio</span>
-              <span class="ab-eyebrow">Sobre Architecture AI Lab</span>
-            </div>
-            <span class="ab-tick" aria-hidden="true"></span>
+      <!-- BLOQUE 4: POR DÓNDE EMPEZAR (GRID HORIZONTAL 3 COLUMNAS) -->
+      <div class="ab-card ab-start">
+        <div class="ab-card-head">
+          <div class="ab-eyebrow-group">
+            <span class="ab-eyebrow-muted">03 &middot; Índice</span>
+            <span class="ab-eyebrow">Por dónde empezar</span>
           </div>
-
-          <p class="ab-statement">
-            Architecture AI Lab es un cuaderno de laboratorio digital y abierto dedicado a documentar qué herramientas de inteligencia artificial funcionan en arquitectura, cuáles fallan y cómo integrarlas en flujos de trabajo reales.
-          </p>
+          <span class="ab-tick" aria-hidden="true"></span>
         </div>
 
-        <!-- 04 · CONTACTO -->
-        <div class="ab-card ab-contact">
-          <div class="ab-card-head">
-            <div class="ab-eyebrow-group">
-              <span class="ab-eyebrow-muted">04 &middot; Directo</span>
-              <span class="ab-eyebrow">Contacto</span>
+        <div class="ab-start-grid">
+          <a href="/experiments" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Experiments</span>
+              <span class="ab-start-arrow">&rarr;</span>
             </div>
-            <span class="ab-tick" aria-hidden="true"></span>
-          </div>
+            <p class="ab-start-desc">Pruebas paso a paso con herramientas, prompts y flujos reales (incluyendo qué funcionó y qué falló).</p>
+          </a>
 
-          <div class="ab-contact-rows">
-            <a href="mailto:jorgelfz84@gmail.com" class="ab-contact-row">
-              <span class="ab-contact-key">Email</span>
-              <span class="ab-contact-val">jorgelfz84@gmail.com</span>
+          <a href="/resources" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Workflows</span>
               <span class="ab-start-arrow">&rarr;</span>
-            </a>
-            <a href="https://www.linkedin.com/in/jorgeludena/" target="_blank" rel="noopener noreferrer" class="ab-contact-row">
-              <span class="ab-contact-key">LinkedIn</span>
-              <span class="ab-contact-val">linkedin.com/in/jorgeludena</span>
+            </div>
+            <p class="ab-start-desc">Esquemas de trabajo que conectan software arquitectónico con agentes de IA.</p>
+          </a>
+
+          <a href="/work" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Tools</span>
               <span class="ab-start-arrow">&rarr;</span>
-            </a>
-          </div>
+            </div>
+            <p class="ab-start-desc">Selección comentada de software, scripts y utilidades probadas en el laboratorio.</p>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- ROW 2: 03 · POR DÓNDE EMPEZAR (GRID HORIZONTAL 3 COLUMNAS) -->
-    <div class="ab-card ab-start">
-      <div class="ab-card-head">
-        <div class="ab-eyebrow-group">
-          <span class="ab-eyebrow-muted">03 &middot; Índice</span>
-          <span class="ab-eyebrow">Por dónde empezar</span>
+    <!-- ============================================================
+         ENGLISH VERSION (EN)
+         ============================================================ -->
+    <div class="ab-lang-view" data-lang-block="en" hidden aria-hidden="true">
+      <!-- BLOCK 1: MANIFESTO (TOP EDITORIAL HEADER) -->
+      <article class="ab-card ab-manifesto">
+        <div class="ab-card-head">
+          <div class="ab-eyebrow-group">
+            <span class="ab-eyebrow-muted">00 &middot; Manifesto</span>
+            <span class="ab-eyebrow">Architecture AI Lab</span>
+          </div>
+          <span class="ab-tick" aria-hidden="true"></span>
         </div>
-        <span class="ab-tick" aria-hidden="true"></span>
+
+        <div class="ab-manifesto-body">
+          <h1 class="ab-manifesto-title">Architecture &amp; AI: Designing the Future of the Profession</h1>
+
+          <div class="ab-manifesto-prose">
+            <p>
+              The central challenge of our discipline today lies in designing the very future of the profession before designing another building. The foundations of architecture endure; what changes is that today's technological environment incorporates an intelligence of a different nature, operating with a statistical and multiscalar logic distinct from human intuition, which compels us to rethink our methods of research, design, and construction.
+            </p>
+            <p>
+              Harnessing this distinct logic requires rejecting AI as superficial ornament or an empty commercial slogan. Its real value emerges when tackling complex spatial problems—organization, circulation, program, and territorial scale—through workflows divided into clear stages, where the architect intervenes, evaluates, corrects, and refines each step of the model. Every algorithmic output serves purely as raw material that gains architectural meaning when grounded in the climate, construction logic, and social reality of a specific place.
+            </p>
+            <p>
+              Sustaining this practice demands <strong>critical thinking</strong> and <strong>professional ethics</strong> at the core of every decision. Integrating computational models into design frees intellectual capacity to investigate with greater rigor, provided we transparently disclose which tools inform our process, audit their technical limits, and uphold full civic and authorial responsibility over work that is ultimately validated only when it endures matter, climate, and real human inhabitation.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CLEAN EDITORIAL DIVIDER -->
+      <div class="ab-section-divider" aria-hidden="true">
+        <span class="ab-divider-label">Profile &amp; Laboratory</span>
+        <span class="ab-divider-rule"></span>
       </div>
 
-      <div class="ab-start-grid">
-        <a href="/experiments" class="ab-start-col">
-          <div class="ab-start-head">
-            <span class="ab-start-name">Experiments</span>
-            <span class="ab-start-arrow">&rarr;</span>
+      <!-- BLOCKS 2, 3 & 5: COMPACT BENTO -->
+      <div class="ab-top-bento">
+        <!-- BLOCK 2: ABOUT ME -->
+        <div class="ab-card ab-hero">
+          <div class="ab-card-head">
+            <div class="ab-eyebrow-group">
+              <span class="ab-eyebrow-muted">01 &middot; Profile</span>
+              <span class="ab-eyebrow">About me</span>
+            </div>
+            <span class="ab-tick" aria-hidden="true"></span>
           </div>
-          <p class="ab-start-desc">Pruebas paso a paso con herramientas, prompts y flujos reales (incluyendo qué funcionó y qué falló).</p>
-        </a>
 
-        <a href="/resources" class="ab-start-col">
-          <div class="ab-start-head">
-            <span class="ab-start-name">Workflows</span>
-            <span class="ab-start-arrow">&rarr;</span>
+          <div class="ab-hero-body">
+            <p class="ab-profile-intro">
+              Hi, I'm <strong>Jorge Ludeña</strong>, an architect specialized in advanced architectural design and Artificial Intelligence for Transformation and Innovation.
+            </p>
+            <p class="ab-lead">
+              This site collects what I test in practice regarding where AI brings real value in architecture. Today we can delegate a substantial part of operational work, and the greatest leverage happens when connecting AI models with the tools, standards, and files specific to each project. Here I document how to build those systems and what results they produce day to day.
+            </p>
           </div>
-          <p class="ab-start-desc">Esquemas de trabajo que conectan software arquitectónico con agentes de IA.</p>
-        </a>
+        </div>
 
-        <a href="/work" class="ab-start-col">
-          <div class="ab-start-head">
-            <span class="ab-start-name">Tools</span>
-            <span class="ab-start-arrow">&rarr;</span>
+        <!-- RIGHT COLUMN: BLOCK 3 (LAB) + BLOCK 5 (CONTACT) -->
+        <div class="ab-side-stack">
+          <!-- BLOCK 3: ABOUT ARCHITECTURE AI LAB -->
+          <div class="ab-card ab-ice">
+            <div class="ab-card-head">
+              <div class="ab-eyebrow-group">
+                <span class="ab-eyebrow-muted">02 &middot; Lab</span>
+                <span class="ab-eyebrow">About Architecture AI Lab</span>
+              </div>
+              <span class="ab-tick" aria-hidden="true"></span>
+            </div>
+
+            <p class="ab-statement">
+              <strong>Architecture AI Lab</strong> is an open digital research log dedicated to documenting which artificial intelligence tools work in architecture, which fail, and how to integrate them into real workflows.
+            </p>
           </div>
-          <p class="ab-start-desc">Selección comentada de software, scripts y utilidades probadas en el laboratorio.</p>
-        </a>
+
+          <!-- BLOCK 5: CONTACT -->
+          <div class="ab-card ab-contact">
+            <div class="ab-card-head">
+              <div class="ab-eyebrow-group">
+                <span class="ab-eyebrow-muted">04 &middot; Direct</span>
+                <span class="ab-eyebrow">Contact</span>
+              </div>
+              <span class="ab-tick" aria-hidden="true"></span>
+            </div>
+
+            <div class="ab-contact-rows">
+              <a href="mailto:jorgelfz84@gmail.com" class="ab-contact-row">
+                <span class="ab-contact-key">Email</span>
+                <span class="ab-contact-val">jorgelfz84@gmail.com</span>
+                <span class="ab-start-arrow">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/jorgeludena/" target="_blank" rel="noopener noreferrer" class="ab-contact-row">
+                <span class="ab-contact-key">LinkedIn</span>
+                <span class="ab-contact-val">linkedin.com/in/jorgeludena</span>
+                <span class="ab-start-arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 4: WHERE TO START (3-COLUMN HORIZONTAL GRID) -->
+      <div class="ab-card ab-start">
+        <div class="ab-card-head">
+          <div class="ab-eyebrow-group">
+            <span class="ab-eyebrow-muted">03 &middot; Index</span>
+            <span class="ab-eyebrow">Where to start</span>
+          </div>
+          <span class="ab-tick" aria-hidden="true"></span>
+        </div>
+
+        <div class="ab-start-grid">
+          <a href="/experiments" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Experiments</span>
+              <span class="ab-start-arrow">&rarr;</span>
+            </div>
+            <p class="ab-start-desc">Step-by-step tests with tools, prompts, and real workflows (including what worked and what failed).</p>
+          </a>
+
+          <a href="/resources" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Workflows</span>
+              <span class="ab-start-arrow">&rarr;</span>
+            </div>
+            <p class="ab-start-desc">Practical workflows connecting architectural software with AI agents.</p>
+          </a>
+
+          <a href="/work" class="ab-start-col">
+            <div class="ab-start-head">
+              <span class="ab-start-name">Tools</span>
+              <span class="ab-start-arrow">&rarr;</span>
+            </div>
+            <p class="ab-start-desc">Curated selection of software, scripts, and utilities tested in the lab.</p>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -111,12 +291,92 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .about-genesis {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 4px 0 16px;
+    padding: 4px 0 20px;
   }
 
+  .ab-lang-view {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ab-lang-view[hidden] {
+    display: none;
+  }
+
+  /* ============================================================
+     MANIFIESTO — BLOQUE PROTAGONISTA EDITORIAL
+     ============================================================ */
+  .ab-manifesto {
+    background: #F6F6F4;
+    border-radius: 14px;
+    padding: clamp(22px, 3vw, 34px) clamp(20px, 3.2vw, 36px);
+    gap: 20px;
+  }
+
+  .ab-manifesto-body {
+    max-width: 74ch;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .ab-manifesto-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.14;
+    color: #1A1D34;
+    margin: 0;
+  }
+
+  .ab-manifesto-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ab-manifesto-prose p {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.965rem;
+    line-height: 1.72;
+    color: #2E3142;
+    margin: 0;
+  }
+
+  .ab-manifesto-prose strong {
+    color: #1A1D34;
+    font-weight: 600;
+  }
+
+  /* SEPARADOR VISUAL LIMPIO ENTRE MANIFIESTO Y PERFIL */
+  .ab-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px 2px;
+  }
+
+  .ab-divider-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7D808E;
+    white-space: nowrap;
+  }
+
+  .ab-divider-rule {
+    height: 1px;
+    flex: 1;
+    background: rgba(26, 29, 52, 0.14);
+  }
+
+  /* ============================================================
+     BENTO COMPACTO INFERIOR (PERFIL, LAB, CONTACTO, ÍNDICE)
+     ============================================================ */
   .ab-top-bento {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
@@ -193,47 +453,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     justify-content: center;
   }
 
-  .ab-title {
+  .ab-profile-intro {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(1.22rem, 1.75vw, 1.52rem);
+    font-size: clamp(1.08rem, 1.45vw, 1.24rem);
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.22;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
     color: #1A1D34;
     margin: 0;
   }
 
+  .ab-profile-intro strong {
+    font-weight: 600;
+  }
+
   .ab-lead {
     font-size: 0.875rem;
-    line-height: 1.56;
+    line-height: 1.58;
     color: #4A4D5E;
     margin: 0;
   }
 
   .ab-statement {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.48;
+    letter-spacing: -0.015em;
+    line-height: 1.5;
     color: #1A1D34;
     margin: 0;
+  }
+
+  .ab-statement strong {
+    font-weight: 600;
   }
 
   /* 03 · POR DÓNDE EMPEZAR (3-COLUMN HORIZONTAL GRID) */
   .ab-start-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
 
   .ab-start-col {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.6);
     border: 1px solid rgba(26, 29, 52, 0.08);
     text-decoration: none;
     transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
@@ -261,7 +529,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .ab-start-desc {
     font-size: 0.81rem;
-    line-height: 1.44;
+    line-height: 1.46;
     color: #5C5F6E;
     margin: 0;
   }
@@ -330,6 +598,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     .ab-card {
       padding: 16px;
+    }
+    .ab-manifesto {
+      padding: 20px 18px;
     }
     .ab-contact-row {
       grid-template-columns: 68px 1fr auto;
