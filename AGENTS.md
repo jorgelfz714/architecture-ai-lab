@@ -27,9 +27,14 @@ Minimizar el trabajo operativo de Jorge; maximizar su producción intelectual y 
 - **Sin backend, base de datos ni CMS de terceros.**
 
 ## Reglas Editoriales, Visuales y de Arquitectura
-1. **Imagen Única por Post (Nano Banana):**
-   - Cada publicación debe contar obligatoriamente con su propia imagen ilustrativa que represente conceptual y técnicamente el contenido del post.
-   - La imagen debe crearse de forma automática utilizando **Nano Banana** (el pipeline generativo visual del laboratorio), asignándose en el frontmatter mediante `coverImage: ...`.
+1. **Imagen Única por Post (Nano Banana — Obligatoria en Todo Post Nuevo):**
+   - Cada publicación nueva o existente debe contar obligatoriamente con su propio gráfico ilustrativo original generado automáticamente con **Nano Banana** (`image-generator`) y asignado en el frontmatter mediante `coverImage: "/graphics/cover-<slug>.jpg"` (`1600×1000`, relación `16:10`, JPEG progresivo).
+   - **Dirección de Arte Obligatoria (Estilo Genesis AI / Eno — Futurismo Industrial Sobrio):** Fotografía de estudio 3D de **diseño industrial minimalista** (referencia directa: **Eno de Genesis AI** y Dieter Rams): objeto arquitectónico-computacional táctil y contenido sobre ciclorama de estudio gris claro sereno (`#E6EAED`) con luz natural difusa y sombras suaves de contacto; materialidad en cerámica blanco mate, aluminio cepillado anodizado, polímero pizarra `#1A1D34` y acrílico esmerilado; **sin texto embebido**, usando **un único acento cromático físico, mate y contenido** de la paleta del Knowledge Graph:
+     - **Tools (`work`):** Acrílico esmerilado azul periwinkle `#7C9CE5` + detalle mínimo ámbar `#EA7A1C`.
+     - **Workflows (`resources`):** Policarbonato esmerilado verde esmeralda `#6EE7B7` + línea datum ámbar `#EA7A1C`.
+     - **Experiments (`experiments`):** Juntas anodizadas coral-carmesí `#E04F5F` + tolerancias menta `#6EE7B7`.
+     - **Core / Manifesto (`notes`):** Arista interior anodizada ámbar `#EA7A1C` sobre cerámica blanca y pizarra `#1A1D34`.
+   - **Prohibido:** Neones, láseres brillantes, fondos negros sci-fi recargados, explosiones, dibujos lineales planos simples y repeticiones literales de grafos de nodos 2D como portada de post.
 2. **Clasificación Autónoma de Contenido:**
    - El agente decidirá de forma 100% automática y con criterio experto la ubicación de cada nuevo post dentro de:
      - **`tools`** (utilidades, analizadores espaciales, prototipos algorítmicos),

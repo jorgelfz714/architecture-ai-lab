@@ -35,8 +35,12 @@ tags:
   - "IA"
 status: "draft" | "ready" | "published"
 featured: false
+coverImage: "/graphics/cover-<slug>.jpg"
 ---
 ```
+
+### Generación Obligatoria de Portada (Nano Banana):
+- Al crear cualquier post nuevo, generar automáticamente su gráfico ilustrativo con **Nano Banana** (`image-generator`) en estilo **futurista industrial sobrio (Genesis AI / Eno)**: objeto 3D táctil en cerámica mate, aluminio cepillado y pizarra `#1A1D34` sobre estudio claro `#E6EAED` con luz natural difusa y un acento cromático físico y contenido del Knowledge Graph según categoría (sin neones, sin láseres, sin texto ni grafos 2D repetitivos), optimizarlo a `1600×1000` (`16:10`) en `public/graphics/cover-<slug>.jpg` y enlazarlo en `coverImage`.
 
 ### Estructura para Experimentos (`src/content/experiments/`):
 - **Pregunta / Objetivo:** Qué se buscaba responder.

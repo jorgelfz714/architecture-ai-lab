@@ -39,9 +39,9 @@ El objetivo central es minimizar el esfuerzo operativo de Jorge manteniendo inta
     - **`notes`** (`src/content/notes/`): Manifiestos teóricos, notas de campo y reflexiones epistemológicas.
 
 ## 6. Imágenes Obligatorias por Post (Nano Banana)
-- **Imagen Única para cada Entrada:**
-  - Todo post debe contar obligatoriamente con su propia imagen ilustrativa que traduzca visualmente su contenido arquitectónico y computacional.
-  - Para generar las imágenes se debe utilizar **Nano Banana** de forma automática y vincular el archivo en el frontmatter mediante `coverImage: "/graphics/..."`.
+- **Imagen Única y Automática para cada Nueva Entrada:**
+  - Todo post nuevo debe incluir obligatoriamente un gráfico original generado por el agente con **Nano Banana** (`image-generator`), exportado a `public/graphics/cover-<slug>.jpg` (`1600×1000`, `16:10`) y vinculado en el frontmatter mediante `coverImage: "/graphics/cover-<slug>.jpg"`.
+  - **Estética Obligatoria (Genesis AI / Eno):** Fotografía de estudio 3D de **diseño industrial futurista y sobrio** (cerámica blanco mate, aluminio cepillado, pizarra `#1A1D34`, acrílico esmerilado y luz natural difusa sobre ciclorama `#E6EAED`), con **un único acento cromático físico y mate** de la paleta del Knowledge Graph (`#7C9CE5` Tools, `#6EE7B7` Workflows, `#E04F5F` Experiments, `#EA7A1C` Core). **Prohibido:** neones, láseres, fondos negros cyberpunk recargados, texto embebido, dibujos planos simples o grafos de nodos repetitivos.
 
 ## 7. Grafo de Conocimiento Interactivo (Knowledge Graph)
 - **Visualización de Conexiones (Inspirada en seunghyuk.com):**
