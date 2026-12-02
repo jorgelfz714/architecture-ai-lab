@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
 import KnowledgeGraph from '../components/KnowledgeGraph.astro';
@@ -169,7 +169,7 @@ const recentResources = allResources.sort((a, b) => b.data.date.localeCompare(a.
         <div>
           <span class="sec-kicker">&bull; RED DE CONOCIMIENTO // INTERACTIVE GRAPH</span>
           <h2 class="sec-title">Grafo Interactivo de Temas &amp; Conexiones</h2>
-          <p class="sec-sub">Esquema nodal dinámico inspirado en <a href="https://seunghyuk.com/?ref=siteinspire" target="_blank" rel="noopener" style="text-decoration: underline;">seunghyuk.com</a>. Arrastra los nodos con física fluida, despliega conexiones pasando el cursor y haz clic sobre cualquier nodo para acceder al post completo.</p>
+          <p class="sec-sub">Esquema nodal dinámico inspirado en <a href="https://seunghyuk.com/?ref=siteinspire" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">seunghyuk.com</a>. Arrastra los nodos con física fluida, despliega conexiones pasando el cursor y haz clic sobre cualquier nodo para acceder al post completo.</p>
         </div>
       </div>
       <KnowledgeGraph theme="paper" height="600px" showControls={true} />

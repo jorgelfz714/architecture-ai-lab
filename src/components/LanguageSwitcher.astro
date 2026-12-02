@@ -290,18 +290,20 @@ const { className = '' } = Astro.props;
       const d = new Date();
       d.setTime(d.getTime() + 24 * 60 * 60 * 1000 * (days || 30));
       const domain = window.location.hostname;
-      document.cookie = name + '=' + value + ';path=/;expires=' + d.toUTCString();
+      const secureAttr = window.location.protocol === 'https:' ? ';Secure' : '';
+      const flags = ';path=/;SameSite=Lax' + secureAttr + ';expires=' + d.toUTCString();
+      document.cookie = name + '=' + value + flags;
       if (domain && domain !== 'localhost' && domain !== '127.0.0.1') {
-        document.cookie = name + '=' + value + ';path=/;domain=.' + domain + ';expires=' + d.toUTCString();
+        document.cookie = name + '=' + value + ';domain=.' + domain + flags;
       }
     }
 
     function clearCookie(name) {
       const domain = window.location.hostname;
-      document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+      document.cookie = name + '=; Path=/; SameSite=Lax; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
       if (domain && domain !== 'localhost' && domain !== '127.0.0.1') {
-        document.cookie = name + '=; Path=/; Domain=' + domain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-        document.cookie = name + '=; Path=/; Domain=.' + domain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        document.cookie = name + '=; Path=/; SameSite=Lax; Domain=' + domain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        document.cookie = name + '=; Path=/; SameSite=Lax; Domain=.' + domain + '; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
       }
     }
 

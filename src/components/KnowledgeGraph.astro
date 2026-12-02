@@ -1,4 +1,4 @@
-﻿---
+---
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -150,7 +150,7 @@ const graphData = {
 </div>
 
 <!-- Embedded JSON Data for Client-side Physics Simulation -->
-<script type="application/json" id="kg-data" is:inline set:html={JSON.stringify(graphData)} />
+<script type="application/json" id="kg-data" is:inline set:html={JSON.stringify(graphData).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')} />
 
 <script is:inline>
 (function () {
@@ -805,7 +805,9 @@ const graphData = {
 
   window.addEventListener('mouseup', (e) => {
     if (draggedNode && !hasMovedPointer && draggedNode.url && e.target === canvas) {
-      window.location.href = draggedNode.url;
+      if (typeof draggedNode.url === 'string' && draggedNode.url.startsWith('/')) {
+        window.location.href = draggedNode.url;
+      }
     }
     draggedNode = null;
     isPanning = false;
@@ -847,7 +849,9 @@ const graphData = {
 
   canvas.addEventListener('touchend', () => {
     if (draggedNode && !hasMovedPointer && draggedNode.url) {
-      window.location.href = draggedNode.url;
+      if (typeof draggedNode.url === 'string' && draggedNode.url.startsWith('/')) {
+        window.location.href = draggedNode.url;
+      }
     }
     draggedNode = null;
   });
