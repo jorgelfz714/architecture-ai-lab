@@ -16,3 +16,13 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
+
+[[headers]]
+  for = "/editorial*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/Google_Stitch/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

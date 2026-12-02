@@ -57,14 +57,9 @@ const allPublications = [
   })),
 ];
 
-const topicOptions = [
-  'Plans & Sections',
-  'Site & Urban',
-  'Codes & Audits',
-  'BIM & MCP',
-  'Renders & Visual',
-  'Workflows & Strategy',
-];
+const topicOptions = Array.from(
+  new Set(allPublications.flatMap((p) => p.topics || []))
+);
 ---
 
 <!DOCTYPE html>
@@ -580,8 +575,61 @@ const topicOptions = [
     }
 
     .sticky-top-text {
-      padding-top: 12px;
-      max-width: 260px;
+      padding-top: 10px;
+      max-width: 100%;
+    }
+
+    /* Search & Dynamic Topic Filter inside Sticky Sidebar */
+    .sticky-filter-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(26, 29, 52, 0.1);
+    }
+    .sticky-results-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 138px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(26, 29, 52, 0.1);
+      padding-top: 6px;
+      margin-top: 2px;
+    }
+    .sticky-result-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 4px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--ink-navy);
+      transition: background-color 0.15s ease;
+    }
+    .sticky-result-link:hover {
+      background: rgba(26, 29, 52, 0.06);
+    }
+    .sticky-result-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sticky-result-cat {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .sticky-results-empty {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      padding: 6px 2px;
     }
 
     .sticky-mid {
@@ -1233,9 +1281,9 @@ const topicOptions = [
 
     <!-- TOP ANNOUNCEMENT BAR -->
     <div class="announce-wrap">
-      <a href="/experiments/where-ai-actually-works-in-aec" class="announce-bar">
+      <a href="#lab-index" class="announce-bar">
         <span class="announce-dot"></span>
-        <span>New Benchmark EXP_004: Where AI Actually Works in AEC &mdash; Read full dossier</span>
+        <span>Architecture AI Lab &middot; Explore Tools, Workflows &amp; Experiments by Topic</span>
       </a>
     </div>
 
@@ -1253,13 +1301,11 @@ const topicOptions = [
           <a href="/experiments" class="hover-ul">Experiments</a>
           <a href="/about" class="hover-ul">About</a>
           <a href="#knowledge-graph" class="hover-ul g-nav-mobile-only">Knowledge Graph</a>
-          <a href="/editorial" class="hover-ul g-nav-mobile-only">Versión Editorial</a>
         </nav>
 
         <div class="g-header-controls">
           <div class="g-nav-right">
             <a href="#knowledge-graph" class="hover-ul">Graph</a>
-            <a href="/editorial" class="hover-ul">Editorial</a>
           </div>
           <LanguageSwitcher />
           <button type="button" class="nav-toggle" id="genesis-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="genesis-nav-links">
@@ -1331,37 +1377,6 @@ const topicOptions = [
               </p>
             </div>
             <div>
-              <!-- Interactive Search + Category + Architectural Topic Filter -->
-              <div class="pub-filter-bar" id="pub-filter-bar">
-                <div class="pub-search-row">
-                  <input
-                    type="search"
-                    id="pub-search-input"
-                    class="pub-search-input"
-                    placeholder="Search tools, workflows, plans, Revit, MCP..."
-                    aria-label="Search lab tools, workflows and experiments"
-                  />
-                  <button type="button" id="pub-reset-btn" class="pub-pill" hidden>Reset</button>
-                </div>
-
-                <div class="pub-filter-group" role="group" aria-label="Filter by category">
-                  <span class="pub-filter-lbl">By Type:</span>
-                  <button type="button" class="pub-pill active" data-filter-cat="all">All</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Tools">Tools</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Workflows">Workflows</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Experiments">Experiments</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Manifesto">Manifesto</button>
-                </div>
-
-                <div class="pub-filter-group" role="group" aria-label="Filter by architectural topic">
-                  <span class="pub-filter-lbl">By Topic:</span>
-                  <button type="button" class="pub-pill active" data-filter-topic="all">All Topics</button>
-                  {topicOptions.map((topic) => (
-                    <button type="button" class="pub-pill" data-filter-topic={topic}>{topic}</button>
-                  ))}
-                </div>
-              </div>
-
               <div class="pub-table" id="pub-table">
                 {allPublications.map((pub) => (
                   <a
@@ -1405,6 +1420,52 @@ const topicOptions = [
               <p class="t-l sticky-top-text" id="sticky-headline">
                 We explore every layer where AI meets architectural design.
               </p>
+
+              <!-- Search + Dynamic Preset Topic Filters (Directly below headline) -->
+              <div class="sticky-filter-box" id="pub-filter-bar">
+                <div class="pub-search-row">
+                  <input
+                    type="search"
+                    id="pub-search-input"
+                    class="pub-search-input"
+                    placeholder="Search tools, plans, Revit, MCP..."
+                    aria-label="Search lab tools, workflows and experiments"
+                  />
+                  <button type="button" id="pub-reset-btn" class="pub-pill" hidden>Reset</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by category">
+                  <button type="button" class="pub-pill active" data-filter-cat="all">All</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Tools">Tools</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Workflows">Workflows</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Experiments">Experiments</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by architectural topic">
+                  <button type="button" class="pub-pill active" data-filter-topic="all">All Topics</button>
+                  {topicOptions.map((topic) => (
+                    <button type="button" class="pub-pill" data-filter-topic={topic}>{topic}</button>
+                  ))}
+                </div>
+
+                <div class="sticky-results-list" id="sticky-results-list" hidden>
+                  {allPublications.map((pub) => (
+                    <a
+                      href={pub.url}
+                      class="sticky-result-link"
+                      data-category={pub.category}
+                      data-topics={pub.topics.join('|')}
+                      data-search={pub.searchBlob}
+                    >
+                      <span class="sticky-result-title">{pub.title}</span>
+                      <span class="sticky-result-cat">{pub.category}</span>
+                    </a>
+                  ))}
+                  <div class="sticky-results-empty" id="sticky-results-empty" hidden>
+                    No matching posts found.
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="sticky-mid">
@@ -1699,8 +1760,8 @@ const topicOptions = [
           <div class="footer-col">
             <span class="tick" aria-hidden="true" style="margin-bottom: 6px;"></span>
             <a href="#knowledge-graph" class="footer-link">Knowledge Graph</a>
-            <a href="/editorial" class="footer-link">Editorial Edition</a>
-            <a href="/Google_Stitch/" class="footer-link">Design Archive</a>
+            <a href="#lab-index" class="footer-link">Search &amp; Topics</a>
+            <a href="https://www.linkedin.com/in/jorgeludena/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
           </div>
         </div>
 
@@ -1805,13 +1866,16 @@ const topicOptions = [
       }
     })();
 
-    // 4. Interactive Publication Search + Category + Architectural Topic Filter
+    // 4. Interactive Publication Search + Category + Architectural Topic Filter (Sticky Sidebar + Index Table)
     (function () {
       var searchInput = document.getElementById('pub-search-input');
       var resetBtn = document.getElementById('pub-reset-btn');
       var emptyResetBtn = document.getElementById('pub-empty-reset');
       var emptyState = document.getElementById('pub-empty-state');
       var countEl = document.getElementById('pub-match-count');
+      var stickyList = document.getElementById('sticky-results-list');
+      var stickyEmpty = document.getElementById('sticky-results-empty');
+      var stickyItems = Array.prototype.slice.call(document.querySelectorAll('#sticky-results-list .sticky-result-link'));
       var rows = Array.prototype.slice.call(document.querySelectorAll('#pub-table .pub-row'));
       var catPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
       var topicPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-topic]'));
@@ -1821,23 +1885,36 @@ const topicOptions = [
       var activeTopic = 'all';
       var query = '';
 
+      function matchesItem(el, q) {
+        var rCat = el.getAttribute('data-category') || '';
+        var rTopics = (el.getAttribute('data-topics') || '').split('|');
+        var rSearch = el.getAttribute('data-search') || '';
+        var matchCat = activeCat === 'all' || rCat === activeCat;
+        var matchTopic = activeTopic === 'all' || rTopics.indexOf(activeTopic) !== -1;
+        var matchQuery = !q || rSearch.indexOf(q) !== -1;
+        return matchCat && matchTopic && matchQuery;
+      }
+
       function applyFilters() {
         var visible = 0;
         var q = query.trim().toLowerCase();
+        var isFiltering = (activeCat !== 'all' || activeTopic !== 'all' || Boolean(q));
+
         rows.forEach(function (row) {
-          var rCat = row.getAttribute('data-category') || '';
-          var rTopics = (row.getAttribute('data-topics') || '').split('|');
-          var rSearch = row.getAttribute('data-search') || '';
-          var matchCat = activeCat === 'all' || rCat === activeCat;
-          var matchTopic = activeTopic === 'all' || rTopics.indexOf(activeTopic) !== -1;
-          var matchQuery = !q || rSearch.indexOf(q) !== -1;
-          var show = matchCat && matchTopic && matchQuery;
+          var show = matchesItem(row, q);
           row.style.display = show ? '' : 'none';
           if (show) visible++;
         });
+
+        stickyItems.forEach(function (item) {
+          item.style.display = matchesItem(item, q) ? '' : 'none';
+        });
+
+        if (stickyList) stickyList.hidden = !isFiltering;
+        if (stickyEmpty) stickyEmpty.hidden = visible > 0;
         if (countEl) countEl.textContent = String(visible);
         if (emptyState) emptyState.hidden = visible > 0;
-        if (resetBtn) resetBtn.hidden = (activeCat === 'all' && activeTopic === 'all' && !q);
+        if (resetBtn) resetBtn.hidden = !isFiltering;
       }
 
       function resetAll() {
