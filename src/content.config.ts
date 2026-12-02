@@ -5,6 +5,8 @@ const workCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
   schema: z.object({
     title: z.string(),
+    titleEs: z.string().optional(),
+    titleEn: z.string().optional(),
     description: z.string(),
     category: z.literal('work').default('work'),
     lang: z.enum(['es', 'en']).default('es'),
@@ -20,6 +22,8 @@ const experimentsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/experiments' }),
   schema: z.object({
     title: z.string(),
+    titleEs: z.string().optional(),
+    titleEn: z.string().optional(),
     description: z.string(),
     category: z.literal('experiment').default('experiment'),
     lang: z.enum(['es', 'en']).default('es'),
@@ -41,6 +45,8 @@ const notesCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
   schema: z.object({
     title: z.string(),
+    titleEs: z.string().optional(),
+    titleEn: z.string().optional(),
     description: z.string(),
     category: z.literal('note').default('note'),
     lang: z.enum(['es', 'en']).default('es'),
@@ -56,6 +62,8 @@ const resourcesCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
+    titleEs: z.string().optional(),
+    titleEn: z.string().optional(),
     description: z.string(),
     category: z.literal('resource').default('resource'),
     lang: z.enum(['es', 'en']).default('es'),

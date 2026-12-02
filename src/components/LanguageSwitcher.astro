@@ -219,7 +219,20 @@ const { className = '' } = Astro.props;
       'Prototype': 'Prototipo',
       'Available': 'Disponible',
       'Lab Core': 'Núcleo Lab',
-      'Manifesto': 'Manifiesto'
+      'Manifesto': 'Manifiesto',
+      'Manifesto: Architecture AI Lab': 'Manifiesto: Architecture AI Lab',
+      'Where AI Actually Works in AEC (and Where It Fails)': 'Dónde Funciona Realmente la IA en AEC (y Dónde Falla)',
+      'A Conceptual Framework and Scalable Workflow for Architects with AI': 'Marco Conceptual y Flujo Escalable para Arquitectos con IA',
+      'Evaluation of Architectural Narrative Synthesis and Construction Phasing': 'Evaluación de Síntesis de Narrativa Arquitectónica y Secuenciación por Fases',
+      'Algorithmic Spatial Classification System for Urban Fabrics': 'Sistema Algorítmico de Clasificación Espacial para Tejidos Urbanos',
+      'Critical Floor Plan Audit, Circulation Flows, and Area Measurement': 'Auditoría Crítica de Plantas, Flujos de Circulación y Cómputo de Superficies',
+      'Site Analysis, Solar Shadow, and Pre-Design Constraints System': 'Sistema de Análisis de Sitio, Soleamiento y Condicionantes Previos al Trazado',
+      'Structured Prompt Guide for Urban Zoning Code Interpretation': 'Guía de Prompts Estructurados para Interpretación de Normativa Urbanística',
+      'Real Setup of a Single Architectural Project Agent (Folder + Codes + MCP)': 'Configuración Real de un Agente Único de Proyecto para Arquitectura (Carpeta + Normativa + MCP)',
+      'Revit × Claude MCP Connection Guide (pyRevit Routes + uv)': 'Guía de Conexión Revit × Claude vía MCP (pyRevit Routes + uv)',
+      'Consistent AI Renders from Revit Views (Without Inventing the Building)': 'Renders Consistentes con IA desde Vistas de Revit (Sin Inventar el Edificio)',
+      'Structured Design Critique Protocol and Senior Architect Review Agent': 'Protocolo de Crítica Estructurada y Agente Revisor Senior para Proyectos'
+      // AUTO_POST_TITLES_END
     };
 
     const ES_TO_EN = {};
@@ -356,6 +369,7 @@ const { className = '' } = Astro.props;
       const lang = targetLang === 'es' ? 'es' : 'en';
       localStorage.setItem(STORAGE_KEY, lang);
       updateSwitcherUI(lang);
+      window.dispatchEvent(new CustomEvent('ael:langchange', { detail: { lang } }));
 
       // Layer 0: Native exact bilingual blocks (0ms, zero translation drift)
       const hasNativeBlocks = applyLangBlocks(lang);
@@ -405,6 +419,7 @@ const { className = '' } = Astro.props;
       const activeLang = saved || pageLang;
       updateSwitcherUI(activeLang);
       applyLangBlocks(activeLang);
+      window.dispatchEvent(new CustomEvent('ael:langchange', { detail: { lang: activeLang } }));
 
       if (activeLang !== pageLang) {
         applyTranslation(activeLang, true);

@@ -1,5 +1,7 @@
 ﻿---
 title: "Where AI Actually Works in AEC (and Where It Fails)"
+titleEs: "Dónde Funciona Realmente la IA en AEC (y Dónde Falla)"
+titleEn: "Where AI Actually Works in AEC (and Where It Fails)"
 description: "An empirical investigation into AI performance across 11 core architectural and engineering workflows — mapping where machine intelligence delivers measurable utility, where it struggles, and where structural architectural ceilings exist."
 category: "experiment"
 date: "2026-09-23"

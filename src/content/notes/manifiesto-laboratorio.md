@@ -1,5 +1,7 @@
 ﻿---
 title: "Manifiesto: Architecture AI Lab"
+titleEs: "Manifiesto: Architecture AI Lab"
+titleEn: "Manifesto: Architecture AI Lab"
 description: "Principios para una práctica arquitectónica asistida por inteligencia artificial sin perder el control intelectual."
 category: "note"
 date: "2026-09-18"

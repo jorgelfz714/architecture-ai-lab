@@ -1,5 +1,7 @@
 ﻿---
 title: "Sistema Algorítmico de Clasificación Espacial para Tejidos Urbanos"
+titleEs: "Sistema Algorítmico de Clasificación Espacial para Tejidos Urbanos"
+titleEn: "Algorithmic Spatial Classification System for Urban Fabrics"
 description: "Investigación sobre la categorización automatizada de morfologías urbanas utilizando grafos y modelos espaciales."
 category: "work"
 date: "2026-09-18"

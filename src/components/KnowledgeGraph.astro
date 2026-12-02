@@ -31,16 +31,18 @@ const graphData = {
     url: '/'
   },
   categories: [
-    { id: 'cat-tools', label: 'TOOLS', category: 'work', desc: 'Algorithmic applications & spatial utilities' },
-    { id: 'cat-workflows', label: 'WORKFLOWS', category: 'resources', desc: 'Connected computational pipelines (GH, Ladybug, Python)' },
-    { id: 'cat-experiments', label: 'EXPERIMENTS', category: 'experiments', desc: 'Empirical stress-testing & topological benchmarks' },
-    { id: 'cat-notes', label: 'MANIFESTO', category: 'notes', desc: 'Epistemology, physical truth & lab manifestos' }
+    { id: 'cat-tools', label: 'TOOLS', labelEn: 'TOOLS', labelEs: 'HERRAMIENTAS', category: 'work', desc: 'Algorithmic applications & spatial utilities' },
+    { id: 'cat-workflows', label: 'WORKFLOWS', labelEn: 'WORKFLOWS', labelEs: 'FLUJOS', category: 'resources', desc: 'Connected computational pipelines (GH, Ladybug, Python)' },
+    { id: 'cat-experiments', label: 'EXPERIMENTS', labelEn: 'EXPERIMENTS', labelEs: 'EXPERIMENTOS', category: 'experiments', desc: 'Empirical stress-testing & topological benchmarks' },
+    { id: 'cat-notes', label: 'MANIFESTO', labelEn: 'MANIFESTO', labelEs: 'MANIFIESTO', category: 'notes', desc: 'Epistemology, physical truth & lab manifestos' }
   ],
   posts: [
     ...experiments.map(e => ({
       id: `exp-${e.id}`,
       label: e.data.title.length > 30 ? e.data.title.slice(0, 28) + '…' : e.data.title,
       fullTitle: e.data.title,
+      titleEs: e.data.titleEs || e.data.title,
+      titleEn: e.data.titleEn || e.data.title,
       category: 'experiments',
       catId: 'cat-experiments',
       url: `/experiments/${e.id}`,
@@ -52,6 +54,8 @@ const graphData = {
       id: `work-${w.id}`,
       label: w.data.title.length > 30 ? w.data.title.slice(0, 28) + '…' : w.data.title,
       fullTitle: w.data.title,
+      titleEs: w.data.titleEs || w.data.title,
+      titleEn: w.data.titleEn || w.data.title,
       category: 'work',
       catId: 'cat-tools',
       url: `/work/${w.id}`,
@@ -63,6 +67,8 @@ const graphData = {
       id: `res-${r.id}`,
       label: r.data.title.length > 30 ? r.data.title.slice(0, 28) + '…' : r.data.title,
       fullTitle: r.data.title,
+      titleEs: r.data.titleEs || r.data.title,
+      titleEn: r.data.titleEn || r.data.title,
       category: 'resources',
       catId: 'cat-workflows',
       url: `/resources/${r.id}`,
@@ -74,6 +80,8 @@ const graphData = {
       id: `note-${n.id}`,
       label: n.data.title.length > 30 ? n.data.title.slice(0, 28) + '…' : n.data.title,
       fullTitle: n.data.title,
+      titleEs: n.data.titleEs || n.data.title,
+      titleEn: n.data.titleEn || n.data.title,
       category: 'notes',
       catId: 'cat-notes',
       url: `/notes/${n.id}`,
@@ -177,6 +185,11 @@ const graphData = {
   const ctx = canvas.getContext('2d');
   let currentTheme = wrapper.classList.contains('theme-paper') ? 'paper' : 'obsidian';
   let activeGroup = 'all';
+  let graphLang = (localStorage.getItem('aai_site_lang') || ((document.documentElement.lang || 'en').toLowerCase().startsWith('es') ? 'es' : 'en')) === 'es' ? 'es' : 'en';
+
+  function truncateLabel(t) {
+    return t && t.length > 30 ? t.slice(0, 28) + '…' : t;
+  }
 
   let width = 0;
   let height = 0;
@@ -338,10 +351,13 @@ const graphData = {
       };
       const x = cx + c.ax * galaxyR;
       const y = cy + c.ay * galaxyR;
+      const catTitle = graphLang === 'es' ? (cat.labelEs || cat.label) : (cat.labelEn || cat.label);
       const catNode = {
         id: cat.id,
-        label: cat.label,
-        fullTitle: cat.label,
+        label: catTitle,
+        fullTitle: catTitle,
+        titleEs: cat.labelEs || cat.label,
+        titleEn: cat.labelEn || cat.label,
         desc: cat.desc,
         type: 'category',
         category: cat.category,
@@ -366,10 +382,13 @@ const graphData = {
       const x = parentCat.x + Math.cos(baseAngle + spread) * dist;
       const y = parentCat.y + Math.sin(baseAngle + spread) * dist;
 
+      const postTitle = graphLang === 'es' ? (p.titleEs || p.fullTitle) : (p.titleEn || p.fullTitle);
       const postNode = {
         id: p.id,
-        label: p.label,
-        fullTitle: p.fullTitle,
+        label: truncateLabel(postTitle),
+        fullTitle: postTitle,
+        titleEs: p.titleEs || p.fullTitle,
+        titleEn: p.titleEn || p.fullTitle,
         desc: p.desc,
         url: p.url,
         type: 'post',
@@ -922,6 +941,26 @@ const graphData = {
       initGraphData();
     });
   }
+
+  function setGraphLang(nextLang) {
+    graphLang = nextLang === 'es' ? 'es' : 'en';
+    nodes.forEach((n) => {
+      if (n.type === 'category') {
+        n.fullTitle = graphLang === 'es' ? (n.titleEs || n.fullTitle) : (n.titleEn || n.fullTitle);
+        n.label = n.fullTitle;
+      } else if (n.type === 'post') {
+        n.fullTitle = graphLang === 'es' ? (n.titleEs || n.fullTitle) : (n.titleEn || n.fullTitle);
+        n.label = truncateLabel(n.fullTitle);
+      }
+    });
+    if (hoveredNode && ttTitle) {
+      ttTitle.textContent = hoveredNode.fullTitle || hoveredNode.label;
+    }
+  }
+
+  window.addEventListener('ael:langchange', (e) => {
+    if (e.detail && e.detail.lang) setGraphLang(e.detail.lang);
+  });
 
   window.addEventListener('resize', resize);
   resize();

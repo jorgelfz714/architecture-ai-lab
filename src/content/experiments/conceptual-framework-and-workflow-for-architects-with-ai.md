@@ -1,5 +1,7 @@
 ﻿---
 title: "A Conceptual Framework and Scalable Workflow for Architects with AI"
+titleEs: "Marco Conceptual y Flujo Escalable para Arquitectos con IA"
+titleEn: "A Conceptual Framework and Scalable Workflow for Architects with AI"
 description: "A three-tier operational framework for modern architectural practice: intent mapping across dual resolutions, modular node orchestration (n8n/Langflow), and human judgment as the non-negotiable director in the age of generative slop."
 category: "experiment"
 lang: "en"

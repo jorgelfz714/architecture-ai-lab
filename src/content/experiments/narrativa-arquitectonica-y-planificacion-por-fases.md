@@ -1,5 +1,7 @@
 ---
 title: "Evaluación de Síntesis de Narrativa Arquitectónica y Secuenciación por Fases"
+titleEs: "Evaluación de Síntesis de Narrativa Arquitectónica y Secuenciación por Fases"
+titleEn: "Evaluation of Architectural Narrative Synthesis and Construction Phasing"
 description: "Experimento empírico sobre cómo los modelos de lenguaje traducen documentación técnica dispersa en narrativas claras para clientes y planes de ejecución por fases en edificios operativos."
 category: "experiment"
 lang: "es"

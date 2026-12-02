@@ -1,5 +1,7 @@
 ---
 title: "Protocolo de Crítica Estructurada y Agente Revisor Senior para Proyectos"
+titleEs: "Protocolo de Crítica Estructurada y Agente Revisor Senior para Proyectos"
+titleEn: "Structured Design Critique Protocol and Senior Architect Review Agent"
 description: "Workflow multi-perspectiva que combina crítica arquitectónica sistemática, comparación objetiva de alternativas y un agente revisor con criterio de arquitecto senior para detectar fallos ocultos."
 category: "resource"
 lang: "es"

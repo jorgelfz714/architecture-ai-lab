@@ -1,5 +1,7 @@
 ﻿---
 title: "Guía de Prompts Estructurados para Interpretación de Normativa Urbanística"
+titleEs: "Guía de Prompts Estructurados para Interpretación de Normativa Urbanística"
+titleEn: "Structured Prompt Guide for Urban Zoning Code Interpretation"
 description: "Plantillas de prompting con esquemas JSON para auditar memorias técnicas frente a ordenanzas municipales."
 category: "resource"
 date: "2026-09-18"

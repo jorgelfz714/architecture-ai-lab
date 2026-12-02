@@ -1,5 +1,7 @@
 ---
 title: "Configuración Real de un Agente Único de Proyecto para Arquitectura (Carpeta + Normativa + MCP)"
+titleEs: "Configuración Real de un Agente Único de Proyecto para Arquitectura (Carpeta + Normativa + MCP)"
+titleEn: "Real Setup of a Single Architectural Project Agent (Folder + Codes + MCP)"
 description: "Cómo estructurar un agente de IA dedicado por proyecto conectando documentación local, códigos de edificación, memoria persistente en CLAUDE.md y un modelo BIM vivo mediante MCP."
 category: "resource"
 lang: "es"

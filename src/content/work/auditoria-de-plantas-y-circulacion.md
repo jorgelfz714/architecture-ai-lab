@@ -1,5 +1,7 @@
 ---
 title: "Auditoría Crítica de Plantas, Flujos de Circulación y Cómputo de Superficies"
+titleEs: "Auditoría Crítica de Plantas, Flujos de Circulación y Cómputo de Superficies"
+titleEn: "Critical Floor Plan Audit, Circulation Flows, and Area Measurement"
 description: "Herramienta analítica que combina lectura crítica de plantas, trazado de recorridos funcionales y control normativo de superficies para detectar conflictos espaciales antes de desarrollar el proyecto."
 category: "work"
 lang: "es"

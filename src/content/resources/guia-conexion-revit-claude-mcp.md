@@ -1,5 +1,7 @@
 ---
 title: "Guía de Conexión Revit × Claude vía MCP (pyRevit Routes + uv)"
+titleEs: "Guía de Conexión Revit × Claude vía MCP (pyRevit Routes + uv)"
+titleEn: "Revit × Claude MCP Connection Guide (pyRevit Routes + uv)"
 description: "Paso a paso técnico para conectar Autodesk Revit con Claude Desktop mediante un servidor MCP local en Python, permitiendo auditar, consultar y modificar modelos BIM en lenguaje natural."
 category: "resource"
 lang: "es"
