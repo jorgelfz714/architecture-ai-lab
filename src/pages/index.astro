@@ -1302,7 +1302,8 @@ const topicOptions = [
               What if AI could change the way you design, the tools you use, and the ideas you bring to life? Less repetition. More exploration.
             </p>
             <div class="hero-actions">
-              <a href="/work" class="g-btn g-btn-dark">Explore AI Tools</a>
+              <a href="#lab-index" class="g-btn g-btn-dark">Search &amp; Topics</a>
+              <a href="/work" class="g-btn g-btn-gray">Explore AI Tools</a>
               <a href="#overview" class="g-btn g-btn-gray">Explore layers</a>
             </div>
           </div>
@@ -1311,6 +1312,84 @@ const topicOptions = [
             <span class="t-eyebrow-muted">Drag any node &middot; Click to open dossier</span>
             <span class="t-eyebrow-muted">Architecture AI Lab &middot; Open Research</span>
           </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           INDEX & TOPIC SEARCH EXPLORER (VISIBLE RIGHT AFTER HERO)
+           ===================================================== -->
+      <section class="full-band" id="lab-index" style="scroll-margin-top: 76px;">
+        <div class="openings-card">
+          <div class="card-ticks-top"><span class="tick"></span><span class="tick"></span></div>
+          <div class="openings-grid">
+            <div>
+              <h3 class="t-l">
+                What's taking shape<span class="openings-count" id="pub-match-count">{allPublications.length}</span>
+              </h3>
+              <p class="t-s" style="margin-top: 8px; max-width: 240px;">
+                Direct index of all published tools, workflows, and experiments in the lab.
+              </p>
+            </div>
+            <div>
+              <!-- Interactive Search + Category + Architectural Topic Filter -->
+              <div class="pub-filter-bar" id="pub-filter-bar">
+                <div class="pub-search-row">
+                  <input
+                    type="search"
+                    id="pub-search-input"
+                    class="pub-search-input"
+                    placeholder="Search tools, workflows, plans, Revit, MCP..."
+                    aria-label="Search lab tools, workflows and experiments"
+                  />
+                  <button type="button" id="pub-reset-btn" class="pub-pill" hidden>Reset</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by category">
+                  <span class="pub-filter-lbl">By Type:</span>
+                  <button type="button" class="pub-pill active" data-filter-cat="all">All</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Tools">Tools</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Workflows">Workflows</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Experiments">Experiments</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Manifesto">Manifesto</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by architectural topic">
+                  <span class="pub-filter-lbl">By Topic:</span>
+                  <button type="button" class="pub-pill active" data-filter-topic="all">All Topics</button>
+                  {topicOptions.map((topic) => (
+                    <button type="button" class="pub-pill" data-filter-topic={topic}>{topic}</button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="pub-table" id="pub-table">
+                {allPublications.map((pub) => (
+                  <a
+                    href={pub.url}
+                    class="pub-row"
+                    data-category={pub.category}
+                    data-topics={pub.topics.join('|')}
+                    data-search={pub.searchBlob}
+                  >
+                    <span>{pub.title}</span>
+                    <span class="pub-row-cat">{pub.category}</span>
+                    <span class="pub-row-status">{pub.topics[0] || pub.status}</span>
+                    <span class="pub-row-arrow">▸</span>
+                  </a>
+                ))}
+              </div>
+
+              <div class="pub-empty-state" id="pub-empty-state" hidden>
+                <span>No matching tools, workflows, or experiments found.</span>
+                <button type="button" id="pub-empty-reset" class="pub-pill">Clear filters</button>
+              </div>
+
+              <div class="openings-footer-row">
+                <a href="/experiments" class="g-btn g-btn-gray">View all dossiers</a>
+              </div>
+            </div>
+          </div>
+          <div class="card-ticks-bot"><span class="tick"></span><span class="tick"></span></div>
         </div>
       </section>
 
@@ -1583,84 +1662,6 @@ const topicOptions = [
               <span class="t-eyebrow">03 &middot; Tools</span>
               <p class="t-s" style="margin-top: 6px;">Curated software, scripts, and utilities tested in the lab.</p>
             </a>
-          </div>
-          <div class="card-ticks-bot"><span class="tick"></span><span class="tick"></span></div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           INDEX TABLE CARD (Genesis "Newest openings" style)
-           ===================================================== -->
-      <section class="full-band">
-        <div class="openings-card">
-          <div class="card-ticks-top"><span class="tick"></span><span class="tick"></span></div>
-          <div class="openings-grid">
-            <div>
-              <h3 class="t-l">
-                What's taking shape<span class="openings-count" id="pub-match-count">{allPublications.length}</span>
-              </h3>
-              <p class="t-s" style="margin-top: 8px; max-width: 240px;">
-                Direct index of all published tools, workflows, and experiments in the lab.
-              </p>
-            </div>
-            <div>
-              <!-- Interactive Search + Category + Architectural Topic Filter -->
-              <div class="pub-filter-bar" id="pub-filter-bar">
-                <div class="pub-search-row">
-                  <input
-                    type="search"
-                    id="pub-search-input"
-                    class="pub-search-input"
-                    placeholder="Search tools, workflows, plans, Revit, MCP..."
-                    aria-label="Search lab tools, workflows and experiments"
-                  />
-                  <button type="button" id="pub-reset-btn" class="pub-pill" hidden>Reset</button>
-                </div>
-
-                <div class="pub-filter-group" role="group" aria-label="Filter by category">
-                  <span class="pub-filter-lbl">By Type:</span>
-                  <button type="button" class="pub-pill active" data-filter-cat="all">All</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Tools">Tools</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Workflows">Workflows</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Experiments">Experiments</button>
-                  <button type="button" class="pub-pill" data-filter-cat="Manifesto">Manifesto</button>
-                </div>
-
-                <div class="pub-filter-group" role="group" aria-label="Filter by architectural topic">
-                  <span class="pub-filter-lbl">By Topic:</span>
-                  <button type="button" class="pub-pill active" data-filter-topic="all">All Topics</button>
-                  {topicOptions.map((topic) => (
-                    <button type="button" class="pub-pill" data-filter-topic={topic}>{topic}</button>
-                  ))}
-                </div>
-              </div>
-
-              <div class="pub-table" id="pub-table">
-                {allPublications.map((pub) => (
-                  <a
-                    href={pub.url}
-                    class="pub-row"
-                    data-category={pub.category}
-                    data-topics={pub.topics.join('|')}
-                    data-search={pub.searchBlob}
-                  >
-                    <span>{pub.title}</span>
-                    <span class="pub-row-cat">{pub.category}</span>
-                    <span class="pub-row-status">{pub.topics[0] || pub.status}</span>
-                    <span class="pub-row-arrow">▸</span>
-                  </a>
-                ))}
-              </div>
-
-              <div class="pub-empty-state" id="pub-empty-state" hidden>
-                <span>No matching tools, workflows, or experiments found.</span>
-                <button type="button" id="pub-empty-reset" class="pub-pill">Clear filters</button>
-              </div>
-
-              <div class="openings-footer-row">
-                <a href="/experiments" class="g-btn g-btn-gray">View all dossiers</a>
-              </div>
-            </div>
           </div>
           <div class="card-ticks-bot"><span class="tick"></span><span class="tick"></span></div>
         </div>
