@@ -12,6 +12,9 @@ tags:
   - "Agents"
   - "Revisión Técnica"
   - "Prompts"
+topics:
+  - "Codes & Audits"
+  - "Plans & Sections"
 status: "published"
 featured: false
 resourceType: "Review Protocol"

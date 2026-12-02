@@ -12,6 +12,8 @@ tags:
   - "BIM"
   - "pyRevit"
   - "Workflows"
+topics:
+  - "BIM & MCP"
 status: "published"
 featured: true
 resourceType: "MCP Connection Guide"

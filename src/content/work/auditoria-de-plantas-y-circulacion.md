@@ -12,6 +12,9 @@ tags:
   - "Circulación"
   - "Superficies"
   - "Sistemas Espaciales"
+topics:
+  - "Plans & Sections"
+  - "Codes & Audits"
 status: "published"
 featured: true
 coverImage: "/graphics/cover-plan-review-tool.jpg"

@@ -29,6 +29,7 @@ El objetivo central es minimizar el esfuerzo operativo de Jorge manteniendo inta
   *Preferir:* "Evalué el rendimiento de un modelo de visión para clasificar tipologías espaciales y flujos de circulación".
   *Evitar:* "La inteligencia artificial está revolucionando el diseño arquitectónico mundial".
 - **Sin Hype ni Clickbait:** Lenguaje riguroso, crítico y honesto respecto a las limitaciones de las herramientas.
+- **Fuentes Base Permanentes de Contexto:** Cada vez que Jorge solicite nuevos posts, leer y tomar como referencia principal `https://archaiflow.com/templates` y `https://theinvestroom.pages.dev/skills/` para proponer y desarrollar el artículo más adecuado para el laboratorio (sin duplicar entradas existentes, bajo autoría exclusiva de Jorge Ludeña, con `titleEs`/`titleEn` y portada 3D Nano Banana).
 
 ## 5. Taxonomía de Contenido & Clasificación Autónoma
 - **Decisión Autónoma de Categorización:**

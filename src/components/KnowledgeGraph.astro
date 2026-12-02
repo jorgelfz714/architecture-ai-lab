@@ -207,7 +207,6 @@ const graphData = {
   let draggedNode = null;
   let mouseX = 0;
   let mouseY = 0;
-  let isPointerDown = false;
   let hasMovedPointer = false;
   let downX = 0;
   let downY = 0;
@@ -498,8 +497,6 @@ const graphData = {
   function stepPhysics() {
     tickTime += 0.014;
     const isDesktop = width > 768;
-    const cx = (offsetRight && isDesktop) ? width * 0.59 : width * 0.5;
-    const cy = height * 0.5;
 
     // 1. Repulsion between real interactive nodes
     for (let i = 0; i < nodes.length; i++) {
@@ -802,7 +799,6 @@ const graphData = {
   canvas.addEventListener('mousedown', (e) => {
     const rect = canvas.getBoundingClientRect();
     const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-    isPointerDown = true;
     hasMovedPointer = false;
     downX = e.clientX;
     downY = e.clientY;
@@ -830,7 +826,6 @@ const graphData = {
     }
     draggedNode = null;
     isPanning = false;
-    isPointerDown = false;
     canvas.style.cursor = hoveredNode ? (hoveredNode.url ? 'pointer' : 'grab') : 'grab';
   });
 

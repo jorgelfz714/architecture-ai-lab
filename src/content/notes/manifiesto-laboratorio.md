@@ -9,6 +9,8 @@ tags:
   - "Manifiesto"
   - "Metodología"
   - "Investigación"
+topics:
+  - "Workflows & Strategy"
 status: "published"
 featured: true
 coverImage: "/graphics/cover-manifiesto-laboratorio.jpg"

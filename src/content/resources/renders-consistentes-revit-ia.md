@@ -12,6 +12,9 @@ tags:
   - "Rendering"
   - "BIM"
   - "Workflows"
+topics:
+  - "Renders & Visual"
+  - "BIM & MCP"
 status: "published"
 featured: true
 resourceType: "pyRevit + AI Pipeline"

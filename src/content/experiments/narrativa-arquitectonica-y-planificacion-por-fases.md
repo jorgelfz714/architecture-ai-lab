@@ -12,6 +12,9 @@ tags:
   - "Phasing"
   - "Brief Review"
   - "Workflows"
+topics:
+  - "Workflows & Strategy"
+  - "Renders & Visual"
 status: "published"
 featured: false
 question: "¿Pueden los modelos de lenguaje sintetizar simultáneamente la narrativa conceptual de un proyecto y una secuencia realista de obra por fases sin perder restricciones operativas?"

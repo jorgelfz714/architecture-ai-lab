@@ -13,6 +13,8 @@ tags:
   - "Automation"
   - "Intent Mapping"
   - "Methodology"
+topics:
+  - "Workflows & Strategy"
 status: "published"
 featured: true
 question: "How can architects move beyond ad-hoc image prompting to build reproducible, high-leverage AI workflows without diluting design integrity?"

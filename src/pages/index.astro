@@ -22,6 +22,8 @@ const allPublications = [
     url: `/experiments/${p.id}`,
     cover: p.data.coverImage || '/graphics/cover-aec-benchmark.jpg',
     desc: p.data.description,
+    topics: p.data.topics || ['Workflows & Strategy'],
+    searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'experiments'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...work.map(p => ({
     title: p.data.title,
@@ -30,6 +32,8 @@ const allPublications = [
     url: `/work/${p.id}`,
     cover: p.data.coverImage || '/graphics/cover-urban-classification.jpg',
     desc: p.data.description,
+    topics: p.data.topics || ['Plans & Sections'],
+    searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'tools', 'work'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...resources.map(p => ({
     title: p.data.title,
@@ -38,6 +42,8 @@ const allPublications = [
     url: `/resources/${p.id}`,
     cover: p.data.coverImage || '/graphics/cover-normativa-protocol.jpg',
     desc: p.data.description,
+    topics: p.data.topics || ['Codes & Audits'],
+    searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'workflows', 'skills', 'resources'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...notes.map(p => ({
     title: p.data.title,
@@ -46,7 +52,18 @@ const allPublications = [
     url: `/notes/${p.id}`,
     cover: p.data.coverImage || '/graphics/cover-manifiesto-laboratorio.jpg',
     desc: p.data.description,
+    topics: p.data.topics || ['Workflows & Strategy'],
+    searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'manifesto'].filter(Boolean).join(' ').toLowerCase(),
   })),
+];
+
+const topicOptions = [
+  'Plans & Sections',
+  'Site & Urban',
+  'Codes & Audits',
+  'BIM & MCP',
+  'Renders & Visual',
+  'Workflows & Strategy',
 ];
 ---
 
@@ -763,7 +780,6 @@ const allPublications = [
       display: flex;
       flex-direction: column;
       gap: 10px;
-      group: true;
     }
 
     .media-thumb-box {
@@ -894,6 +910,81 @@ const allPublications = [
     .pub-table {
       display: flex;
       flex-direction: column;
+    }
+
+    /* Topic & Search Filter inside What's taking shape */
+    .pub-filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pub-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pub-search-input {
+      flex: 1;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-border);
+      background: #FFFFFF;
+      color: var(--ink-navy);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .pub-search-input:focus {
+      border-color: var(--ink-navy);
+    }
+    .pub-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pub-filter-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .pub-pill {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 4px;
+      border: 1px solid rgba(26, 29, 52, 0.14);
+      background: #EBEBE8;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pub-pill:hover {
+      border-color: var(--ink-navy);
+      color: var(--ink-navy);
+    }
+    .pub-pill.active {
+      background: var(--ink-navy);
+      border-color: var(--ink-navy);
+      color: #FFFFFF;
+    }
+    .pub-empty-state {
+      padding: 20px 0;
+      border-top: 1px solid var(--line-border);
+      border-bottom: 1px solid var(--line-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
     }
 
     .pub-row {
@@ -1506,23 +1597,66 @@ const allPublications = [
           <div class="openings-grid">
             <div>
               <h3 class="t-l">
-                What's taking shape<span class="openings-count">{allPublications.length}</span>
+                What's taking shape<span class="openings-count" id="pub-match-count">{allPublications.length}</span>
               </h3>
               <p class="t-s" style="margin-top: 8px; max-width: 240px;">
                 Direct index of all published tools, workflows, and experiments in the lab.
               </p>
             </div>
             <div>
-              <div class="pub-table">
+              <!-- Interactive Search + Category + Architectural Topic Filter -->
+              <div class="pub-filter-bar" id="pub-filter-bar">
+                <div class="pub-search-row">
+                  <input
+                    type="search"
+                    id="pub-search-input"
+                    class="pub-search-input"
+                    placeholder="Search tools, workflows, plans, Revit, MCP..."
+                    aria-label="Search lab tools, workflows and experiments"
+                  />
+                  <button type="button" id="pub-reset-btn" class="pub-pill" hidden>Reset</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by category">
+                  <span class="pub-filter-lbl">By Type:</span>
+                  <button type="button" class="pub-pill active" data-filter-cat="all">All</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Tools">Tools</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Workflows">Workflows</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Experiments">Experiments</button>
+                  <button type="button" class="pub-pill" data-filter-cat="Manifesto">Manifesto</button>
+                </div>
+
+                <div class="pub-filter-group" role="group" aria-label="Filter by architectural topic">
+                  <span class="pub-filter-lbl">By Topic:</span>
+                  <button type="button" class="pub-pill active" data-filter-topic="all">All Topics</button>
+                  {topicOptions.map((topic) => (
+                    <button type="button" class="pub-pill" data-filter-topic={topic}>{topic}</button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="pub-table" id="pub-table">
                 {allPublications.map((pub) => (
-                  <a href={pub.url} class="pub-row">
+                  <a
+                    href={pub.url}
+                    class="pub-row"
+                    data-category={pub.category}
+                    data-topics={pub.topics.join('|')}
+                    data-search={pub.searchBlob}
+                  >
                     <span>{pub.title}</span>
                     <span class="pub-row-cat">{pub.category}</span>
-                    <span class="pub-row-status">{pub.status}</span>
+                    <span class="pub-row-status">{pub.topics[0] || pub.status}</span>
                     <span class="pub-row-arrow">▸</span>
                   </a>
                 ))}
               </div>
+
+              <div class="pub-empty-state" id="pub-empty-state" hidden>
+                <span>No matching tools, workflows, or experiments found.</span>
+                <button type="button" id="pub-empty-reset" class="pub-pill">Clear filters</button>
+              </div>
+
               <div class="openings-footer-row">
                 <a href="/experiments" class="g-btn g-btn-gray">View all dossiers</a>
               </div>
@@ -1579,9 +1713,9 @@ const allPublications = [
   </div>
 
   <!-- =========================================================
-       SCRIPTS: 1) STUDIO 3D ARCHITECTURAL SCULPTURE ENGINE
-                2) STICKY CONNECT SCROLL TRACKER + STEP BUTTONS
-                3) LIVE TIMECODE + MOBILE HAMBURGER MENU
+       SCRIPTS: 1) MOBILE HAMBURGER MENU
+                2) LIVE TIMECODE
+                3) STICKY CONNECT SCROLL TRACKER + STEP BUTTONS
        ========================================================= -->
   <script is:inline>
     // 1. Mobile Hamburger Menu
@@ -1670,6 +1804,76 @@ const allPublications = [
       }
     })();
 
+    // 4. Interactive Publication Search + Category + Architectural Topic Filter
+    (function () {
+      var searchInput = document.getElementById('pub-search-input');
+      var resetBtn = document.getElementById('pub-reset-btn');
+      var emptyResetBtn = document.getElementById('pub-empty-reset');
+      var emptyState = document.getElementById('pub-empty-state');
+      var countEl = document.getElementById('pub-match-count');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#pub-table .pub-row'));
+      var catPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
+      var topicPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-topic]'));
+      if (!rows.length) return;
+
+      var activeCat = 'all';
+      var activeTopic = 'all';
+      var query = '';
+
+      function applyFilters() {
+        var visible = 0;
+        var q = query.trim().toLowerCase();
+        rows.forEach(function (row) {
+          var rCat = row.getAttribute('data-category') || '';
+          var rTopics = (row.getAttribute('data-topics') || '').split('|');
+          var rSearch = row.getAttribute('data-search') || '';
+          var matchCat = activeCat === 'all' || rCat === activeCat;
+          var matchTopic = activeTopic === 'all' || rTopics.indexOf(activeTopic) !== -1;
+          var matchQuery = !q || rSearch.indexOf(q) !== -1;
+          var show = matchCat && matchTopic && matchQuery;
+          row.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = String(visible);
+        if (emptyState) emptyState.hidden = visible > 0;
+        if (resetBtn) resetBtn.hidden = (activeCat === 'all' && activeTopic === 'all' && !q);
+      }
+
+      function resetAll() {
+        activeCat = 'all';
+        activeTopic = 'all';
+        query = '';
+        if (searchInput) searchInput.value = '';
+        catPills.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-filter-cat') === 'all'); });
+        topicPills.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-filter-topic') === 'all'); });
+        applyFilters();
+      }
+
+      catPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-filter-cat') || 'all';
+          catPills.forEach(function (p) { p.classList.toggle('active', p === pill); });
+          applyFilters();
+        });
+      });
+
+      topicPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeTopic = pill.getAttribute('data-filter-topic') || 'all';
+          topicPills.forEach(function (p) { p.classList.toggle('active', p === pill); });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          query = searchInput.value || '';
+          applyFilters();
+        });
+      }
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+    })();
   </script>
 </body>
 </html>

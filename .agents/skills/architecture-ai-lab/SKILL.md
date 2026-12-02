@@ -15,6 +15,7 @@ Este skill guía la conversión de una idea o consulta de Jorge Ludeña en una p
 ## 1. Clasificación Editorial
 
 Al recibir una idea o tema de Jorge:
+- **Fuentes de contexto obligatorias (cuando Jorge pida nuevos posts):** Leer y analizar `https://archaiflow.com/templates` y `https://theinvestroom.pages.dev/skills/` como base de información para proponer el artículo más pertinente para Architecture AI Lab, evitando duplicados con `src/content/`.
 - **`work`**: Si es un proyecto integral, metodología de diseño profunda o investigación extensa.
 - **`experiments`**: Si evalúa una herramienta concreta, un prompt, un pipeline generativo o análisis espacial con pregunta/hipótesis.
 - **`notes`**: Si es una observación breve, reseña de un paper, fragmento de pensamiento o micro-análisis.

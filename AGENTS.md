@@ -47,3 +47,8 @@ Minimizar el trabajo operativo de Jorge; maximizar su producción intelectual y 
    - Se actualiza automáticamente cada vez que se agrega un nuevo post o tema a las colecciones.
 4. **Línea Estética Futurista (Inspirada en genesis.ai):**
    - El laboratorio incorpora una línea y versión hiper-futurista de alta tecnología (*Genesis AI edition*): temática oscura espacial, retículas HUD milimétricas, coordenadas y telemetría en tiempo real, acentos de gradientes de plasma/neón y navegación de frontera.
+5. **Fuentes Base Permanentes para Nuevas Publicaciones:**
+   - Cada vez que Jorge solicite nuevos posts, tomar obligatoriamente como **base y fuente de información de contexto** estas dos páginas:
+     - `https://archaiflow.com/templates`
+     - `https://theinvestroom.pages.dev/skills/`
+   - Leer ambas fuentes, contrastarlas contra el inventario ya publicado en `src/content/` para evitar duplicados, seleccionar y plantear el tema/artículo más adecuado para el laboratorio (clasificado en `tools`, `workflows` o `experiments`), redactarlo bajo autoría exclusiva de **Jorge Ludeña** con títulos bilingües (`titleEs` / `titleEn`), generar su portada 3D **Nano Banana** (estilo Genesis AI / Eno) y excluir cualquier referencia a terceros autores o términos prohibidos.

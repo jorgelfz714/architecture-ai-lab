@@ -10,6 +10,10 @@ tags:
   - AEC
   - Architecture
   - Workflows
+topics:
+  - "Workflows & Strategy"
+  - "BIM & MCP"
+  - "Codes & Audits"
 status: "published"
 featured: true
 question: "Why does AI so often fall short in AEC — and where does it actually deliver?"

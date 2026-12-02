@@ -12,6 +12,9 @@ tags:
   - "CLAUDE.md"
   - "BIM"
   - "Normativa"
+topics:
+  - "BIM & MCP"
+  - "Codes & Audits"
 status: "published"
 featured: true
 resourceType: "Agent Setup"

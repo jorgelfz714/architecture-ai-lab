@@ -9,6 +9,9 @@ tags:
   - "Urbanismo"
   - "Sistemas Espaciales"
   - "Grafos"
+topics:
+  - "Site & Urban"
+  - "Plans & Sections"
 status: "published"
 featured: true
 coverImage: "/graphics/cover-urban-classification.jpg"

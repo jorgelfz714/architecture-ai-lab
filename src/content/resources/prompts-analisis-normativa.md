@@ -9,6 +9,9 @@ tags:
   - "Prompts"
   - "Normativa"
   - "Workflow"
+topics:
+  - "Codes & Audits"
+  - "Site & Urban"
 status: "published"
 featured: true
 resourceType: "Prompt Guide"

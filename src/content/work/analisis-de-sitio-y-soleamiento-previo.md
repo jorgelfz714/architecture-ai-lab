@@ -12,6 +12,8 @@ tags:
   - "Soleamiento"
   - "Sostenibilidad"
   - "Topografía"
+topics:
+  - "Site & Urban"
 status: "published"
 featured: true
 coverImage: "/graphics/cover-site-analysis-tool.jpg"
