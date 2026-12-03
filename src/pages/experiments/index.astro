@@ -22,14 +22,15 @@ const sortedExperiments = allExperiments.sort((a, b) => b.data.date.localeCompar
       </div>
       <h1 class="cat-title">Experimentos &amp; Ensayos Empíricos</h1>
       <p class="cat-desc">
-        El banco de pruebas de <strong>Architecture AI Lab</strong>: protocolos de evaluación abiertos, análisis de geometría IFC, generación de código para Grasshopper y evaluación honesta de dónde la IA falla estructuralmente.
+        El banco de pruebas de Architecture AI Lab: protocolos de evaluación abiertos, análisis de geometría IFC, generación de código para Grasshopper y evaluación honesta de dónde la IA falla estructuralmente.
       </p>
     </header>
 
     <!-- ALL EXPERIMENTS GRID -->
     <div class="catalog-section">
       <div class="catalog-filter-bar">
-        <span class="filter-lbl">Todos los Registros ({sortedExperiments.length})</span>
+        <span class="filter-lbl">Todos los Registros</span>
+        <span class="filter-lbl">({sortedExperiments.length})</span>
       </div>
 
       <div class="grid">
@@ -56,7 +57,7 @@ const sortedExperiments = allExperiments.sort((a, b) => b.data.date.localeCompar
   .exp-catalog-wrap {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 3rem 1.5rem 5rem;
+    padding: 0;
   }
   .catalog-header {
     background: #F6F6F4;

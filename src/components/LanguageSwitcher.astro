@@ -139,7 +139,6 @@ const { className = '' } = Astro.props;
       'Experiments': 'Experimentos',
       'About': 'Acerca de',
       'Graph': 'Grafo',
-      'Editorial': 'Editorial',
       'Knowledge Graph': 'Grafo de Conocimiento',
       'Meet the Lab · Interactive Knowledge Graph': 'Conoce el Laboratorio · Grafo Interactivo',
       'Architecture is changing.': 'La arquitectura está cambiando.',
@@ -246,7 +245,17 @@ const { className = '' } = Astro.props;
       'Real Setup of a Single Architectural Project Agent (Folder + Codes + MCP)': 'Configuración Real de un Agente Único de Proyecto para Arquitectura (Carpeta + Normativa + MCP)',
       'Revit × Claude MCP Connection Guide (pyRevit Routes + uv)': 'Guía de Conexión Revit × Claude vía MCP (pyRevit Routes + uv)',
       'Consistent AI Renders from Revit Views (Without Inventing the Building)': 'Renders Consistentes con IA desde Vistas de Revit (Sin Inventar el Edificio)',
-      'Structured Design Critique Protocol and Senior Architect Review Agent': 'Protocolo de Crítica Estructurada y Agente Revisor Senior para Proyectos'
+      'Structured Design Critique Protocol and Senior Architect Review Agent': 'Protocolo de Crítica Estructurada y Agente Revisor Senior para Proyectos',
+      'Search tools, plans, Revit, MCP...': 'Buscar herramientas, planos, Revit, MCP...',
+      'Empirical testing at the frontier of spatial reasoning.': 'Pruebas empíricas en la frontera del razonamiento espacial.',
+      'Style': 'Estilo',
+      'Recenter': 'Recentrar',
+      'Core': 'Núcleo',
+      'Click to open full research →': 'Click para abrir investigación completa →',
+      'Projects & Systems': 'Proyectos & Sistemas',
+      'All Records': 'Todos los Registros',
+      'Research Question': 'Pregunta de investigación',
+      'Evaluated Tools': 'Herramientas evaluadas'
       // AUTO_POST_TITLES_END
     };
 
@@ -259,12 +268,32 @@ const { className = '' } = Astro.props;
       'Herramientas & Prototipos': 'Tools & Prototypes',
       'Experimentos & Ensayos Empíricos': 'Experiments & Empirical Benchmarks',
       'Notas & Manifiestos': 'Notes & Manifestos',
+      'Notas': 'Notes',
       'Abrir Dossier Técnico →': 'Open Technical Dossier →',
-      'Todos los registros': 'All records'
+      'Todos los registros': 'All records',
+      'Todos los Registros': 'All Records',
+      'Proyectos & Sistemas': 'Projects & Systems',
+      'Colección / Work': 'Collection / Tools',
+      'Colección / Resources': 'Collection / Workflows',
+      'Colección / Notes': 'Collection / Notes',
+      'Investigaciones profundas, metodologías de diseño algorítmico y prototipos espaciales desarrollados o dirigidos por Jorge Ludeña.': 'In-depth research, algorithmic design methodologies, and spatial prototypes developed or directed by Jorge Ludeña.',
+      'Conocimiento reusable: guías de prompts, flujos de automatización y plantillas prácticas para arquitectos e investigadores.': 'Reusable knowledge: prompt guides, automation pipelines, and practical templates for architects and researchers.',
+      'Textos breves, observaciones directas, comentarios de lecturas y reflexiones que no precisan el formato extenso de un artículo formal.': 'Short texts, direct observations, reading notes, and reflections that do not require a long-form article format.',
+      'El banco de pruebas de Architecture AI Lab: protocolos de evaluación abiertos, análisis de geometría IFC, generación de código para Grasshopper y evaluación honesta de dónde la IA falla estructuralmente.': 'The Architecture AI Lab testbed: open evaluation protocols, IFC geometry analysis, Grasshopper code generation, and honest evaluation of where AI structurally fails.',
+      '← Volver a Work': '← Back to Tools',
+      '← Volver a Resources': '← Back to Workflows',
+      '← Volver a Experiments': '← Back to Experiments',
+      '← Volver a Notes': '← Back to Notes',
+      'Pregunta de investigación': 'Research Question',
+      'Herramientas evaluadas': 'Evaluated Tools',
+      'Estilo': 'Style',
+      'Recentrar': 'Recenter',
+      'Click para abrir investigación completa →': 'Click to open full research →'
     });
 
     // Store original text nodes once so switching back is lossless
     const originalTextNodes = new WeakMap();
+    const originalPlaceholders = new WeakMap();
 
     function applyLangBlocks(targetLang) {
       const blocks = document.querySelectorAll('[data-lang-block]');
@@ -307,6 +336,22 @@ const { className = '' } = Astro.props;
           node.nodeValue = lead + dict[norm] + trail;
         }
       }
+
+      // Translate input/textarea placeholders
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+        if (!originalPlaceholders.has(el)) {
+          originalPlaceholders.set(el, el.getAttribute('placeholder') || '');
+        }
+        const origPh = originalPlaceholders.get(el);
+        if (targetLang === pageLang) {
+          if (el.getAttribute('placeholder') !== origPh) el.setAttribute('placeholder', origPh);
+          return;
+        }
+        const normPh = origPh.trim().replace(/\s+/g, ' ');
+        if (dict[normPh]) {
+          el.setAttribute('placeholder', dict[normPh]);
+        }
+      });
     }
 
     function getCookie(name) {
@@ -438,6 +483,8 @@ const { className = '' } = Astro.props;
 
       if (activeLang !== pageLang) {
         applyTranslation(activeLang, true);
+      } else {
+        applyNativeDictionary(activeLang);
       }
     }
 

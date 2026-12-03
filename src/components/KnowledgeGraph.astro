@@ -878,6 +878,9 @@ const graphData = {
       : (node.type === 'category' ? 'CLUSTER HUB' : 'LAB CORE');
     ttTitle.textContent = node.fullTitle || node.label;
     ttDesc.textContent = node.desc || 'Explore connecting nodes in this research cluster.';
+    ttAction.textContent = graphLang === 'es'
+      ? 'Click para abrir investigación completa →'
+      : 'Click to open full research →';
     ttAction.style.display = node.url ? 'block' : 'none';
     tooltip.style.display = 'block';
     positionTooltip(clientX, clientY);

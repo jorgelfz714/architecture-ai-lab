@@ -8,30 +8,111 @@ const sortedResources = allResources.sort((a, b) => b.data.date.localeCompare(a.
 ---
 
 <BaseLayout 
-  title="Recursos (Resources)"
+  title="Recursos (Workflows)"
   description="Prompts comprobados, metodologías, flujos de trabajo y herramientas curadas para arquitectos."
 >
-  <header style="margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle);">
-    <p class="mono" style="color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">
-      Colección / Resources
-    </p>
-    <h1>Recursos</h1>
-    <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 680px;">
-      Conocimiento reusable: guías de prompts, flujos de automatización y plantillas prácticas para arquitectos e investigadores.
-    </p>
-  </header>
+  <div class="catalog-wrap">
+    <header class="catalog-header">
+      <div class="cat-kicker">
+        <span>WORKFLOWS DIVISION // PIPELINES &amp; MCP</span>
+        <span class="dot-sep">&bull;</span>
+        <span class="verified-pill">VERIFIED LAB RECORDS</span>
+      </div>
+      <h1 class="cat-title">Recursos</h1>
+      <p class="cat-desc">
+        Conocimiento reusable: guías de prompts, flujos de automatización y plantillas prácticas para arquitectos e investigadores.
+      </p>
+    </header>
 
-  <div class="grid">
-    {sortedResources.map((item) => (
-      <Card
-        title={item.data.title}
-        description={item.data.description}
-        date={item.data.date}
-        href={`/resources/${item.id}`}
-        category="resource"
-        tags={item.data.tags}
-        coverImage={item.data.coverImage}
-            />
-    ))}
+    <div class="catalog-section">
+      <div class="catalog-filter-bar">
+        <span class="filter-lbl">Todos los Registros</span>
+        <span class="filter-lbl">({sortedResources.length})</span>
+      </div>
+
+      <div class="grid">
+        {sortedResources.map((item) => (
+          <Card
+            title={item.data.title}
+            description={item.data.description}
+            date={item.data.date}
+            href={`/resources/${item.id}`}
+            category="resource"
+            tags={item.data.tags}
+            idCode={item.data.idCode}
+            readingTime={item.data.readingTime}
+            coverImage={item.data.coverImage}
+          />
+        ))}
+      </div>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .catalog-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+  }
+  .catalog-header {
+    background: #F6F6F4;
+    border-radius: 16px;
+    padding: 28px 26px;
+    margin-bottom: 20px;
+    border: 0;
+  }
+  .cat-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.656rem;
+    font-weight: 500;
+    color: #8A8A8A;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 10px;
+  }
+  .dot-sep { color: #8A8A8A; }
+  .verified-pill { color: #1A1D34; font-weight: 500; }
+  .cat-title {
+    font-size: clamp(2rem, 2.8vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    color: #1A1D34;
+    margin-bottom: 10px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .cat-desc {
+    font-size: 0.92rem;
+    line-height: 1.48;
+    color: #5C5F6E;
+    max-width: 680px;
+  }
+  .catalog-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .filter-lbl {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #1A1D34;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

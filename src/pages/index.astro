@@ -1500,7 +1500,7 @@ const topicOptions = Array.from(
           <!-- Right Scrolling Content Cards -->
           <div class="connect-content">
             <!-- 00/3: 4-PILLAR OVERVIEW + KNOWLEDGE GRAPH -->
-            <article class="g-card" id="overview" data-section-index="0" data-headline="We explore every layer where AI meets architectural design.">
+            <article class="g-card" id="overview" data-section-index="0" data-headline="We explore every layer where AI meets architectural design." data-headline-es="Exploramos cada capa donde la IA se encuentra con el diseño arquitectónico.">
               <div class="pillar-frame">
                 <a href="#tools" class="pillar-col p-1">
                   <div>
@@ -1538,7 +1538,7 @@ const topicOptions = Array.from(
             </article>
 
             <!-- 01/3: TOOLS -->
-            <article class="g-card" id="tools" data-section-index="1" data-headline="New tools to rethink how architectural work gets done.">
+            <article class="g-card" id="tools" data-section-index="1" data-headline="New tools to rethink how architectural work gets done." data-headline-es="Nuevas herramientas para repensar cómo se hace el trabajo arquitectónico.">
               <div class="card-ticks-top"><span class="tick"></span><span class="tick"></span></div>
               <div class="card-head">
                 <div class="card-eyebrow-pair">
@@ -1585,7 +1585,7 @@ const topicOptions = Array.from(
             </article>
 
             <!-- 02/3: WORKFLOWS -->
-            <article class="g-card" id="workflows" data-section-index="2" data-headline="Smarter ways to connect ideas, processes, and technology.">
+            <article class="g-card" id="workflows" data-section-index="2" data-headline="Smarter ways to connect ideas, processes, and technology." data-headline-es="Formas más inteligentes de conectar ideas, procesos y tecnología.">
               <div class="card-ticks-top"><span class="tick"></span><span class="tick"></span></div>
               <div class="card-head">
                 <div class="card-eyebrow-pair">
@@ -1632,7 +1632,7 @@ const topicOptions = Array.from(
             </article>
 
             <!-- 03/3: EXPERIMENTS -->
-            <article class="g-card" id="experiments" data-section-index="3" data-headline="Empirical testing at the frontier of spatial reasoning.">
+            <article class="g-card" id="experiments" data-section-index="3" data-headline="Empirical testing at the frontier of spatial reasoning." data-headline-es="Pruebas empíricas en la frontera del razonamiento espacial.">
               <div class="card-ticks-top"><span class="tick"></span><span class="tick"></span></div>
               <div class="card-head">
                 <div class="card-eyebrow-pair">
@@ -1831,7 +1831,10 @@ const topicOptions = Array.from(
         if (counter) counter.textContent = '0' + activeIdx + '/3';
         var sec = sections[activeIdx];
         if (headline && sec && sec.dataset.headline) {
-          headline.textContent = sec.dataset.headline;
+          var activeLang = localStorage.getItem('aai_site_lang') || 'en';
+          headline.textContent = (activeLang === 'es' && sec.dataset.headlineEs)
+            ? sec.dataset.headlineEs
+            : sec.dataset.headline;
         }
         chapterLinks.forEach(function (lk) {
           var c = parseInt(lk.getAttribute('data-chapter'), 10);
