@@ -209,6 +209,39 @@ To operationalize these three frameworks on an active architectural commission, 
 | **03. Orchestrated Synthesis** | Volumetric massing, solar analysis, and layout generation | n8n, RhinoCompute, Grasshopper, Ladybug | Sets performance thresholds and evaluates trade-offs | Parametric Massing Candidates |
 | **04. Tectonic Validation** | Envelope detailing, specification drafting, code audit | Local LLMs, deterministic CAD checkers | **Final Director Decision & Curation** | Coordinated Design Document Dossier |
 
+### Deterministic Validation Gate (`validate_gate.py`)
+
+To implement the `[ DETERMINISTIC VALIDATION NODE ]` from Framework 02 (e.g., as an n8n Execute Command node or pre-review CLI gate), validate every AI-generated massing JSON against hard zoning limits before routing to human review:
+
+```python
+import json
+import sys
+
+
+def evaluate_candidate(candidate_path: str) -> dict:
+    with open(candidate_path, encoding="utf-8") as f:
+        data = json.load(f)
+
+    errors = []
+    if data["proposed_far"] > data["max_allowed_far"]:
+        errors.append(f"FAR {data['proposed_far']} exceeds limit {data['max_allowed_far']}")
+    if data["proposed_height_m"] > data["max_height_m"]:
+        errors.append(f"Height {data['proposed_height_m']}m exceeds limit {data['max_height_m']}m")
+    if data["max_egress_distance_m"] > data["egress_limit_m"]:
+        errors.append(f"Egress {data['max_egress_distance_m']}m exceeds limit {data['egress_limit_m']}m")
+
+    return {
+        "candidate_id": data.get("candidate_id", "UNKNOWN"),
+        "status": "PASSED" if not errors else "FAILED",
+        "violations": errors,
+        "route_to": "human_review" if not errors else "iterate_node",
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(evaluate_candidate(sys.argv[1]), indent=2))
+```
+
 ---
 
 ## The Paradigm Shift: Traditional vs. AI-Augmented Practice

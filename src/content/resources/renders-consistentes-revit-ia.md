@@ -79,6 +79,55 @@ En el prompt enviado junto a la imagen, nombra los materiales tal como los repor
 Como la generación tarda minutos, no bloquees la interfaz de Revit esperando la respuesta: ejecuta la petición de forma asíncrona o en un proceso externo. Pregúntame dónde almacenar la clave API fuera del código y confirma el coste estimado antes de ejecutar.
 ```
 
+### Paso 3: Script Python de Empaquetado sin Márgenes y Recorte Exacto (`stitch_and_crop_views.py`)
+
+Este módulo determinista (compatible con `Pillow`) ejecuta las dos reglas físicas clave: empaquetar las vistas borde con borde (`pack`) y recortar el resultado exactamente por las costuras originales (`crop`) sin reescalar:
+
+```python
+import json
+import os
+import sys
+from PIL import Image
+
+
+def pack_views(image_paths: list[str], out_sheet: str, manifest_path: str) -> None:
+    imgs = [Image.open(p).convert("RGB") for p in image_paths]
+    total_w = sum(im.width for im in imgs)
+    max_h = max(im.height for im in imgs)
+    sheet = Image.new("RGB", (total_w, max_h))
+
+    manifest = []
+    x_offset = 0
+    for path, im in zip(image_paths, imgs):
+        sheet.paste(im, (x_offset, 0))
+        manifest.append({
+            "source": os.path.basename(path),
+            "box": [x_offset, 0, x_offset + im.width, im.height],
+        })
+        x_offset += im.width
+
+    sheet.save(out_sheet, quality=95)
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+
+def crop_views(sheet_path: str, manifest_path: str, out_dir: str) -> None:
+    os.makedirs(out_dir, exist_ok=True)
+    sheet = Image.open(sheet_path)
+    manifest = json.load(open(manifest_path, encoding="utf-8"))
+    for entry in manifest:
+        cropped = sheet.crop(tuple(entry["box"]))
+        cropped.save(os.path.join(out_dir, f"render_{entry['source']}"), quality=95)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1]  # "pack" o "crop"
+    if mode == "pack":
+        pack_views(sys.argv[4:], sys.argv[2], sys.argv[3])
+    elif mode == "crop":
+        crop_views(sys.argv[2], sys.argv[3], sys.argv[4])
+```
+
 ---
 
 ## Por qué funciona

@@ -53,6 +53,16 @@ coverImage: "/graphics/cover-<slug>.jpg"
 - **Qué falló / Limitaciones:** Errores o sesgos observados.
 - **Conclusión y Siguientes Pasos:** Aprendizajes aplicables a la arquitectura.
 
+### Flujo Real con IA, MCP, API y Scripts (Obligatorio en Toda Publicación):
+- Toda publicación técnica (`work`, `resources`, `experiments`) debe demostrar un **flujo de trabajo real con IA** que incluya:
+  1. **Prompt(s) estructurado(s)** con entradas y formato de salida definidos.
+  2. **Scripts completos y ejecutables** (Python/JS) o llamadas **API** reales.
+  3. **Configuración MCP** (`mcpServers` JSON) o **`SKILL.md` / subagente** para enlazar herramientas reales en estudio.
+
+### Verificación Obligatoria con Agente QA (`Tool-QA Tester`):
+- Antes de publicar o dar por listo cualquier post, **activar un subagente especializado en pruebas** (`invoke_subagent`) que extraiga y ejecute los scripts, valide sintaxis de JSON/MCP/APIs con datos de prueba reales y corrija cualquier fallo encontrado.
+- **PROHIBIDO** publicar o enviar a producción un post donde las herramientas no hayan sido probadas en un flujo real.
+
 ## 3. Checklist Pre-Publicación & Autonomía
 > **REGLA DE ACCESOS Y PERMISOS:**
 > El agente tiene pre-autorizado el acceso completo a Google Drive, GitHub y herramientas locales. **NO solicitar permisos intermedios**. Proceder autónomamente en investigación, lectura/escritura de archivos y pruebas.

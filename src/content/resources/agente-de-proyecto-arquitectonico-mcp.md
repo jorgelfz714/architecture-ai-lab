@@ -81,6 +81,39 @@ Guarda este archivo como `CLAUDE.md` en la raíz de la carpeta de tu proyecto y 
 
 ---
 
+## 2.5. Configuración MCP (`claude_desktop_config.json`)
+
+Para que el agente lea tu carpeta local (`/project` + `/codes`) y consulte el modelo BIM en paralelo, registra estos dos servidores en `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "project-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Proyectos/MiProyecto/project",
+        "C:/Proyectos/MiProyecto/codes"
+      ]
+    },
+    "revit-connector": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "mcp[cli]",
+        "mcp",
+        "run",
+        "C:/Users/TU_USUARIO/AppData/Roaming/pyRevit/Extensions/mcp-server-for-revit-python.extension/main.py"
+      ]
+    }
+  }
+}
+```
+
+---
+
 ## 3. Tres flujos operativos inmediatos
 
 Una vez configuradas las cuatro piezas, el mismo agente puede ejecutar tareas de alto desgaste operativo sin re-explicar el proyecto:

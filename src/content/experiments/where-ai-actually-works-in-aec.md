@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Where AI Actually Works in AEC (and Where It Fails)"
 titleEs: "Dónde Funciona Realmente la IA en AEC (y Dónde Falla)"
 titleEn: "Where AI Actually Works in AEC (and Where It Fails)"
@@ -133,3 +133,48 @@ AI works in AEC where the task is linguistic, pattern-based, or combinatorial. I
 The practical strategy: identify the 20% of your workflow that is text-heavy, repetitive, or search-intensive, and apply AI there. Leave the rest to the tools and judgment that architecture demands.
 
 This is a living document. I will update it as I test more tools and workflows.
+
+---
+
+## Reproducible Studio Evaluation Kit
+
+If you want to benchmark a new AI tool or MCP server inside your own practice before adopting it, run this 3-step evaluation harness on a **real past project** where you already know the ground-truth answer:
+
+### 1. Benchmark Evaluation Prompt
+
+```text
+You are evaluating an AEC workflow task under controlled conditions.
+Task category: [Spec / Code Lookup | BIM Parameter Audit | Spatial Coordination | Rendering]
+Input files attached: [LIST FILES]
+
+Rules:
+- Cite exact sheet numbers, section IDs, or model element IDs for every claim.
+- Flag any missing geometric or code input as UNVERIFIED rather than guessing.
+- Output a structured JSON with: { "findings": [], "citations": [], "unverified_gaps": [], "confidence_0_to_1": 0.0 }
+```
+
+### 2. Scoring Script (`aec_eval_score.py`)
+
+Compare the agent's JSON output against your studio's ground-truth checklist (`ground_truth.json`) to measure real precision before trusting it in production:
+
+```python
+import json
+import sys
+
+def score_run(pred_path: str, truth_path: str) -> dict:
+    pred = json.load(open(pred_path, encoding="utf-8"))
+    truth = set(i.lower() for i in json.load(open(truth_path, encoding="utf-8"))["expected_issues"])
+    found = set(str(i).lower() for i in pred.get("findings", []))
+    hits = sum(1 for t in truth if any(t in f for f in found))
+    recall = round(hits / len(truth), 2) if truth else 0.0
+    return {
+        "expected_count": len(truth),
+        "matched_count": hits,
+        "recall_score": recall,
+        "unverified_gaps": len(pred.get("unverified_gaps", [])),
+        "verdict": "PRODUCTION_READY" if recall >= 0.85 else "HUMAN_IN_THE_LOOP_ONLY",
+    }
+
+if __name__ == "__main__":
+    print(json.dumps(score_run(sys.argv[1], sys.argv[2]), indent=2))
+```

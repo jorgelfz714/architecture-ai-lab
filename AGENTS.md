@@ -52,3 +52,10 @@ Minimizar el trabajo operativo de Jorge; maximizar su producción intelectual y 
      - `https://archaiflow.com/templates`
      - `https://theinvestroom.pages.dev/skills/`
    - Leer ambas fuentes, contrastarlas contra el inventario ya publicado en `src/content/` para evitar duplicados, seleccionar y plantear el tema/artículo más adecuado para el laboratorio (clasificado en `tools`, `workflows` o `experiments`), redactarlo bajo autoría exclusiva de **Jorge Ludeña** con títulos bilingües (`titleEs` / `titleEn`), generar su portada 3D **Nano Banana** (estilo Genesis AI / Eno) y excluir cualquier referencia a terceros autores o términos prohibidos.
+6. **Flujo Real con IA, MCP, API y Scripts Completos (Obligatorio en Toda Publicación):**
+   - Toda herramienta, workflow o experimento publicado en la página debe mostrar un **flujo real de trabajo utilizando IA**:
+     - Configuración de **MCPs** para enlazar herramientas (Revit, Rhino, Blender, QGIS, CAD, Filesystem, etc.), llamadas **API**, código/scripts completos y **prompts estructurados** listos para que el usuario los ejecute en un proyecto real.
+   - **Agente Especializado de Pruebas (`Tool-QA Tester`) Obligatorio Antes de Publicar:**
+     - Cada vez que se lance o actualice un post, se debe **activar obligatoriamente un subagente especializado en probar las herramientas** incluidas en el artículo.
+     - El agente debe comprobar que los scripts, JSON de MCP, APIs y flujos reales funcionan correctamente (ejecutándolos con datos de prueba reales/sintéticos) y, **en caso de detectar errores, corregirlos** en el propio post antes de publicar.
+     - **PROHIBIDO** enviar o publicar un post cuyas herramientas no hayan sido probadas y verificadas en un flujo real sin errores.

@@ -64,3 +64,50 @@ Se evaluó un pipeline en tres etapas sobre documentación técnica de intervenc
 
 1. **Separar diagnóstico de secuencia:** utilizar la IA primero para auditar contradicciones del brief y redactar la narrativa; después, fijar manualmente las restricciones inamovibles de evacuación e instalaciones antes de pedir propuestas de fases.
 2. **El valor está en la estructura, no en la retórica:** una buena narrativa arquitectónica generada con IA nace de alimentar decisiones espaciales verificadas, nunca de pedir "texto inspirador".
+
+---
+
+## Kit de Implementación con IA (Proyecto Real)
+
+### 1. Pipeline en 3 Prompts Encadenados
+
+Ejecuta estos tres prompts en orden sobre la documentación de tu proyecto (memorias, actas de reunión y tabla de programa):
+
+**Paso 1 — Auditoría del Encargo (`Brief Review`):**
+```text
+Analiza la documentación del encargo adjunta y detecta únicamente contradicciones verificables:
+1. Diferencias entre superficie demandada vs. superficie neta disponible.
+2. Requisitos incompatibles de presupuesto, plazo o normativa.
+3. Datos críticos ausentes (acometidas, accesibilidad, cargas de uso).
+No redactes narrativa todavía; entrega una tabla de brechas y supuestos implícitos.
+```
+
+**Paso 2 — Construcción de Narrativa (`Design Narrative`):**
+```text
+Con las decisiones espaciales validadas del Paso 1, redacta la memoria conceptual para un cliente no técnico en máximo 400 palabras.
+Reglas: prohibido usar adjetivos vacíos ("icónico", "vanguardista", "disruptivo"). Cada párrafo debe explicar: [Problema detectado] -> [Decisión arquitectónica] -> [Beneficio medible].
+```
+
+**Paso 3 — Secuenciación por Fases con Restricciones Fijas (`Phasing Study`):**
+```text
+Divide la intervención en 3 fases operativas manteniendo en servicio los siguientes sectores inamovibles:
+- Zonas activas continuas: [LISTAR SECTORES]
+- Rutas de evacuación obligatorias: [LISTAR NÚCLEOS/SALIDAS]
+- Montantes/instalaciones que no pueden cortarse: [LISTAR]
+
+Para cada fase entrega: Alcance físico, Desvíos temporales necesarios, Criterio de paso a la siguiente fase y Riesgo de interferencia.
+```
+
+### 2. Skill Reutilizable (`SKILL.md`)
+
+Guarda este bloque en `.agents/skills/narrativa-y-fases/SKILL.md` para automatizar el protocolo en cualquier proyecto activo:
+
+```markdown
+---
+name: narrativa-y-fases
+description: Audita el brief, genera narrativa arquitectónica sin retórica y planifica fases de obra respetando operación continua.
+---
+1. Ejecuta primero la auditoría de brechas del brief sobre los documentos de entrada.
+2. Solicita al usuario confirmar las zonas activas y rutas de evacuación inamovibles antes de secuenciar fases.
+3. Genera la narrativa conceptual basada en decisiones verificadas y el plan de 3 fases con tabla de riesgos.
+```

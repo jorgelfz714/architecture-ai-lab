@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Guía de Prompts Estructurados para Interpretación de Normativa Urbanística"
 titleEs: "Guía de Prompts Estructurados para Interpretación de Normativa Urbanística"
 titleEn: "Structured Prompt Guide for Urban Zoning Code Interpretation"
@@ -43,3 +43,44 @@ Genera un informe con los siguientes campos:
 ## Reglas de Validación
 1. No aceptar suposiciones si un dato dimensional no se especifica en la memoria.
 2. Citar textualmente el numeral de la ordenanza aplicable.
+
+---
+
+## Kit de Implementación en Proyecto Real
+
+### 1. Script Python de Extracción y Validación Normativa (`check_zoning_json.py`)
+
+Para evitar respuestas ambiguas del modelo, valida automáticamente la salida JSON del LLM y genera un semáforo de cumplimiento (`PASS` / `FAIL` / `VERIFY`) antes de incorporarlo a la memoria:
+
+```python
+import json
+import sys
+
+def validate_zoning_report(report_json_path: str) -> None:
+    with open(report_json_path, encoding="utf-8") as f:
+        items = json.load(f)
+
+    if isinstance(items, dict):
+        items = [items]
+
+    for idx, item in enumerate(items, 1):
+        art = item.get("articulo_afectado", "SIN_ARTICULO")
+        ok = item.get("cumplimiento")
+        obs = item.get("observacion_tecnica", "").strip()
+        if not art or art == "SIN_ARTICULO":
+            status = "VERIFY (falta cita textual)"
+        elif ok is True:
+            status = "PASS"
+        else:
+            status = "FAIL"
+        print(f"[{idx}] {status} | Art.: {art} -> {obs}")
+
+if __name__ == "__main__":
+    validate_zoning_report(sys.argv[1])
+```
+
+### 2. Conexión con PDFs Reales (Skill / Claude / Antigravity)
+
+1. Convierte la ordenanza municipal (PDF) a texto limpio o adjúntala directamente como contexto junto con la ficha urbanística de la parcela.
+2. Ejecuta el prompt base forzando salida JSON pura (sin texto adicional).
+3. Guarda la respuesta en `zoning_audit.json` y corre `python check_zoning_json.py zoning_audit.json` para auditar que **ningún artículo quede sin cita textual**.
