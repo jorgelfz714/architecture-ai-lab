@@ -57,6 +57,7 @@ Minimizar el trabajo operativo de Jorge; maximizar su producción intelectual y 
      - **Modo 1 — Claude App (Desktop):** configuración de **MCPs** (`claude_desktop_config.json`) e instalación visual de Skills.
      - **Modo 2 — Claude Code (Terminal / IDE):** estructura en disco (`.claude/skills/<slug>/SKILL.md` + `scripts/*.py`) e invocación por comando (`/slug`).
      - **Contenido accionable:** llamadas **API**, código/scripts completos, **prompts estructurados**, reglas de seguridad (`Rules`) y guía **paso a paso** para un proyecto real.
+     - **Plantilla unificada + Conteo de descargas obligatorio:** Todos los posts (nuevos y antiguos) usan `SkillPostLayout.astro` y declaran `downloads: <número>` en frontmatter para mostrar la popularidad del recurso tanto en la esquina inferior izquierda de las tarjetas/listados (antes de abrir) como en el menú estático derecho (`Downloads`) al abrir el post.
    - **Agente Especializado de Pruebas (`Tool-QA Tester`) Obligatorio Antes de Publicar:**
      - Cada vez que se lance o actualice un post, se debe **activar obligatoriamente un subagente especializado en probar las herramientas** incluidas en el artículo.
      - El agente debe comprobar que los scripts, JSON de MCP, APIs y flujos reales funcionan correctamente (ejecutándolos con datos de prueba reales/sintéticos) y, **en caso de detectar errores, corregirlos** en el propio post antes de publicar.

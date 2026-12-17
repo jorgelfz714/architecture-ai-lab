@@ -1,0 +1,743 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  entry: {
+    id: string;
+    collection: string;
+    body?: string;
+    data: {
+      title: string;
+      titleEs?: string;
+      titleEn?: string;
+      description: string;
+      date: string;
+      tags?: string[];
+      topics?: string[];
+      coverImage?: string;
+      downloads?: number;
+      resourceType?: string;
+      question?: string;
+      tools?: string[];
+      idCode?: string;
+    };
+  };
+  backHref: string;
+  backLabel: string;
+  categoryLabel: string;
+}
+
+const { entry, backHref, backLabel, categoryLabel } = Astro.props;
+const slug = entry.id.split('/').pop() || entry.id;
+const rawBody = entry.body || '';
+const downloads = entry.data.downloads ?? 0;
+
+// Extract script filename if present (e.g. audit_floorplan.py)
+const pyMatch = rawBody.match(/([a-zA-Z0-9_-]+\.py)/);
+const scriptFileName = pyMatch ? pyMatch[1] : 'run_workflow.py';
+
+// Extract JSON MCP block if present
+const jsonBlocks = Array.from(rawBody.matchAll(/```json\s*\n([\s\S]*?)```/g)).map((m) => m[1].trim());
+const mcpJsonBlock =
+  jsonBlocks.find((b) => b.includes('mcpServers')) ||
+  JSON.stringify(
+    {
+      mcpServers: {
+        'project-filesystem': {
+          command: 'npx',
+          args: ['-y', '@modelcontextprotocol/server-filesystem', 'C:\\ProyectosBIM'],
+        },
+      },
+    },
+    null,
+    2
+  );
+
+// Extract SKILL.md block if present
+const mdMatch = rawBody.match(/```markdown\s*\n([\s\S]*?)```/);
+const hasPython = /```python\s*\n/.test(rawBody);
+const pyCodeMatch = rawBody.match(/```python\s*\n([\s\S]*?)```/);
+
+// Extract numbered steps from Steps / Pasos / Flujo / Ejecución sections
+function extractSectionList(sectionRegex: RegExp, itemRegex: RegExp): string[] {
+  const secMatch = rawBody.match(sectionRegex);
+  if (!secMatch) return [];
+  const block = secMatch[1];
+  const items: string[] = [];
+  for (const line of block.split('\n')) {
+    const m = line.trim().match(itemRegex);
+    if (m && m[1]) {
+      items.push(m[1].trim().replace(/\*\*/g, ''));
+    }
+  }
+  return items.slice(0, 6);
+}
+
+const extractedSteps =
+  extractSectionList(/#{2,3}\s+(?:Pasos|Steps|Flujo de aplicación en estudio|Ejecución Paso a Paso[^\n]*)\s*\n([\s\S]*?)(?=\n#{2,3}\s|\n---|$)/i, /^\d+\.\s+(.+)$/) ||
+  [];
+
+const previewSteps =
+  extractedSteps.length > 0
+    ? extractedSteps
+    : [
+        `Prepara los archivos de entrada del proyecto (planos PDF/PNG, CSV de recintos o modelo conectado vía MCP).`,
+        `Ejecuta el comando /${slug} con el nivel o carpeta objetivo del proyecto.`,
+        hasPython
+          ? `Corre el script determinista scripts/${scriptFileName} para obtener métricas verificables antes de sintetizar.`
+          : `Aplica el prompt estructurado con salida JSON estricta sin inventar cotas ni datos ausentes.`,
+        `Revisa las observaciones generadas frente a la documentación oficial del estudio antes de emitir entrega.`,
+      ];
+
+const extractedRules =
+  extractSectionList(/#{2,3}\s+(?:Reglas de seguridad|Rules|Reglas de Validación|Regla de oro[^\n]*)\s*\n([\s\S]*?)(?=\n#{2,3}\s|\n---|\n```|$)/i, /^(?:[-*]|\d+\.)\s+(.+)$/) ||
+  [];
+
+const previewRules =
+  extractedRules.length > 0
+    ? extractedRules
+    : [
+        `Trabaja siempre sobre copias de vistas o exportaciones; nunca sobreescribas el modelo original.`,
+        `No inventes cotas, superficies ni artículos normativos no legibles en la documentación de entrada.`,
+        hasPython
+          ? `Valida la salida ejecutando python scripts/${scriptFileName} y muestra las métricas obtenidas.`
+          : `Exige formato JSON o tabla estructurada con verificación manual obligatoria.`,
+        `Este flujo asiste al arquitecto responsable y no sustituye la verificación normativa ni el visado técnico.`,
+      ];
+
+const skillFileContent = mdMatch
+  ? mdMatch[1].trim()
+  : `---\nname: ${slug}\ndescription: ${entry.data.description}\n---\n\n# ${entry.data.title} (/${slug})\n\n## Steps\n${previewSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n## Rules\n${previewRules.map((r) => `- ${r}`).join('\n')}`;
+
+const terminalInstallCmd = `mkdir -p .claude/skills/${slug}/scripts\n# Guarda SKILL.md en .claude/skills/${slug}/SKILL.md\n${hasPython ? `# Guarda ${scriptFileName} en .claude/skills/${slug}/scripts/${scriptFileName}\n` : ''}claude "/${slug}"`;
+
+const filePreviewTabContent = pyCodeMatch
+  ? `${skillFileContent}\n\n# --- scripts/${scriptFileName} ---\n${pyCodeMatch[1].trim()}`
+  : skillFileContent;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <div class="skill-page-wrap">
+    <!-- Breadcrumb & Header -->
+    <header class="skill-header">
+      <div class="skill-breadcrumb mono">
+        <a href="/">&larr; Library</a>
+        <span>/</span>
+        <a href={backHref}>{categoryLabel}</a>
+        <span>/</span>
+        <span class="crumb-slug">{slug}</span>
+        <span class="crumb-dot">&bull;</span>
+        <time datetime={entry.data.date}>{entry.data.date}</time>
+      </div>
+
+      <h1 class="skill-title">
+        {entry.data.title}
+      </h1>
+
+      <p class="skill-subtitle">
+        {entry.data.description}
+      </p>
+
+      <p class="skill-cmd-hint">
+        Once installed, type <code class="inline-cmd">/{slug}</code> in Claude to run it. It never loads on its own.
+      </p>
+
+      {(entry.data.question || entry.data.tools) && (
+        <div class="tech-spec-box" style="margin-top: 1.25rem;">
+          {entry.data.question && (
+            <div class="spec-item">
+              <div class="spec-item-title">Research Question</div>
+              <p class="spec-item-value" style="margin: 0;">{entry.data.question}</p>
+            </div>
+          )}
+          {entry.data.tools && entry.data.tools.length > 0 && (
+            <div class="spec-item">
+              <div class="spec-item-title">Evaluated Tools</div>
+              <div class="tag-list" style="margin-top: 0.45rem;">
+                {entry.data.tools.map((tool: string) => (
+                  <span class="tag">{tool}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {entry.data.coverImage && (
+        <div class="article-hero-graphic">
+          <img
+            src={entry.data.coverImage}
+            alt={`Ilustración 3D para ${entry.data.title}`}
+            style="width: 100%; height: auto; display: block;"
+          />
+        </div>
+      )}
+    </header>
+
+    <!-- Main 2-Column Body + Sidebar -->
+    <div class="skill-grid">
+      <div class="skill-main">
+        <!-- 1. Install just this one (Claude app | In your terminal) -->
+        <section class="skill-section" aria-label="Installation modes">
+          <h2 class="skill-section-heading">Install just this one</h2>
+
+          <div class="mode-tabs" role="tablist" data-tab-group="install">
+            <button type="button" class="mode-tab active" data-tab-target="install-claude-app" role="tab" aria-selected="true">
+              Claude app
+            </button>
+            <button type="button" class="mode-tab" data-tab-target="install-terminal" role="tab" aria-selected="false">
+              In your terminal
+            </button>
+          </div>
+
+          <div class="mode-panel active" id="install-claude-app" data-tab-panel="install">
+            <div class="dark-code-card">
+              <div class="dark-code-head">
+                <span class="mono">claude_desktop_config.json (MCP + Skill)</span>
+                <button type="button" class="copy-btn" data-copy-target="code-claude-app">Copy</button>
+              </div>
+              <pre id="code-claude-app"><code>{mcpJsonBlock}</code></pre>
+            </div>
+            <ol class="install-steps">
+              <li>In the Claude app, open <strong>Settings &gt; Developer &gt; Edit Config</strong> and paste the MCP configuration above (and load the skill folder in <strong>Customize &gt; Plugins / Skills</strong>).</li>
+              <li>Save the configuration and restart Claude Desktop.</li>
+              <li>Type <code>/{slug}</code> in any chat to run the workflow on your project.</li>
+            </ol>
+            <p class="install-note">Works in Chat, Cowork and the Code tab. Also appears in Claude Code on your next session.</p>
+          </div>
+
+          <div class="mode-panel" id="install-terminal" data-tab-panel="install" hidden>
+            <div class="dark-code-card">
+              <div class="dark-code-head">
+                <span class="mono">Run in your terminal</span>
+                <button type="button" class="copy-btn" data-copy-target="code-terminal">Copy</button>
+              </div>
+              <pre id="code-terminal"><code>{terminalInstallCmd}</code></pre>
+            </div>
+            <ol class="install-steps">
+              <li>Open <strong>Claude Code</strong> — the terminal version or the desktop app, either one.</li>
+              <li>Create <code>.claude/skills/{slug}/SKILL.md</code>{hasPython ? ` and save scripts/${scriptFileName}` : ''} using the files below.</li>
+              <li>Restart Claude Code and type <code>/{slug}</code>. That's the whole install.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 2. What this skill does (Preview | The file) -->
+        <section class="skill-section" aria-label="Skill specification">
+          <h2 class="skill-section-heading">What this skill does</h2>
+
+          <div class="sub-tabs" role="tablist" data-tab-group="spec">
+            <button type="button" class="sub-tab active" data-tab-target="spec-preview" role="tab" aria-selected="true">
+              Preview
+            </button>
+            <button type="button" class="sub-tab" data-tab-target="spec-file" role="tab" aria-selected="false">
+              The file
+            </button>
+          </div>
+
+          <div class="spec-panel active" id="spec-preview" data-tab-panel="spec">
+            <div class="preview-card">
+              <h3 class="preview-title">{entry.data.title} (<code>/{slug}</code>)</h3>
+              <p class="preview-desc">{entry.data.description}</p>
+
+              <div class="preview-block">
+                <h4>Steps</h4>
+                <ol class="preview-ol">
+                  {previewSteps.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div class="preview-block">
+                <h4>Rules</h4>
+                <ul class="preview-ul">
+                  {previewRules.map((rule) => (
+                    <li>{rule}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-panel" id="spec-file" data-tab-panel="spec" hidden>
+            <div class="dark-code-card">
+              <div class="dark-code-head">
+                <span class="mono">.claude/skills/{slug}/SKILL.md{hasPython ? ` + scripts/${scriptFileName}` : ''}</span>
+                <button type="button" class="copy-btn" data-copy-target="code-skill-file">Copy</button>
+              </div>
+              <pre id="code-skill-file"><code>{filePreviewTabContent}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Full Article, Prompts & Executable Code -->
+        <section class="skill-section prose-wrap" aria-label="Detailed guide and scripts">
+          <div class="prose">
+            <slot />
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="skill-sidebar" aria-label="Skill metadata and files">
+        <div class="sidebar-group">
+          <div class="sidebar-label">Category</div>
+          <a href={backHref} class="sidebar-cat-link">{categoryLabel}</a>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Downloads</div>
+          <div class="sidebar-dl-row mono" data-dl-slug={slug} data-dl-base={downloads}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="dl-count" id="post-dl-count">{downloads}</span>
+          </div>
+        </div>
+
+        {entry.data.tags && entry.data.tags.length > 0 && (
+          <div class="sidebar-group">
+            <div class="sidebar-label">Tags</div>
+            <div class="tag-list">
+              {entry.data.tags.map((tag: string) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {entry.data.topics && entry.data.topics.length > 0 && (
+          <div class="sidebar-group">
+            <div class="sidebar-label">Topics</div>
+            <div class="tag-list">
+              {entry.data.topics.map((topic: string) => (
+                <span class="tag">{topic}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Files it puts on your disk</div>
+          <div class="disk-tree mono">
+            <div class="tree-root">.claude/skills/{slug}/</div>
+            <div class="tree-item">├── SKILL.md</div>
+            {hasPython && (
+              <>
+                <div class="tree-item">└── scripts/</div>
+                <div class="tree-sub">└── {scriptFileName}</div>
+              </>
+            )}
+            {!hasPython && (
+              <div class="tree-item">└── config.json</div>
+            )}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ slug, baseDownloads: downloads }}>
+  (function () {
+    var dlStorageKey = 'ael_dl_' + slug;
+    var dlEl = document.getElementById('post-dl-count');
+    function getExtra() {
+      try {
+        return parseInt(localStorage.getItem(dlStorageKey) || '0', 10) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+    function renderDl() {
+      if (dlEl) dlEl.textContent = String(baseDownloads + getExtra());
+    }
+    renderDl();
+
+    document.querySelectorAll('[data-tab-group]').forEach(function (group) {
+      var groupName = group.getAttribute('data-tab-group');
+      var buttons = group.querySelectorAll('[data-tab-target]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-tab-target');
+          buttons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          document.querySelectorAll('[data-tab-panel="' + groupName + '"]').forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.add('active');
+              panel.hidden = false;
+            } else {
+              panel.classList.remove('active');
+              panel.hidden = true;
+            }
+          });
+        });
+      });
+    });
+
+    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-copy-target');
+        var el = document.getElementById(targetId);
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.innerText).then(function () {
+          try {
+            localStorage.setItem(dlStorageKey, String(getExtra() + 1));
+          } catch (e) {}
+          renderDl();
+          var orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () {
+            btn.textContent = orig;
+          }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .skill-page-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 0 4rem;
+  }
+
+  .skill-header {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.12));
+    margin-bottom: 2.25rem;
+  }
+
+  .skill-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary, #5a6070);
+    margin-bottom: 1rem;
+  }
+
+  .skill-breadcrumb a {
+    color: var(--text-primary, #1a1d34);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skill-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .crumb-slug {
+    color: var(--text-secondary, #5a6070);
+  }
+
+  .skill-title {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    line-height: 1.18;
+    margin: 0 0 0.75rem;
+    color: var(--text-primary, #1a1d34);
+  }
+
+  .skill-subtitle {
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--text-secondary, #4b5263);
+    margin: 0 0 0.9rem;
+    max-width: 78ch;
+  }
+
+  .skill-cmd-hint {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #5a6070);
+    margin: 0;
+  }
+
+  .inline-cmd {
+    background: rgba(26, 29, 52, 0.06);
+    border: 1px solid rgba(26, 29, 52, 0.12);
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-family: var(--font-mono, monospace);
+    color: var(--text-primary, #1a1d34);
+  }
+
+  .article-hero-graphic {
+    margin-top: 1.75rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.1));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .skill-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .skill-section-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.9rem;
+    color: var(--text-primary, #1a1d34);
+  }
+
+  /* Dual Install Tabs (Claude app | In your terminal) */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #eef0f3;
+    border: 1px solid rgba(26, 29, 52, 0.08);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 0.9rem;
+  }
+
+  .mode-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 0.55rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #5a6070;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .mode-tab.active {
+    background: #ffffff;
+    color: #1a1d34;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark-code-card {
+    background: #111318;
+    color: #e6eaed;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dark-code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    color: #9ba3b4;
+  }
+
+  .copy-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .dark-code-card pre {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background: transparent;
+    color: #f3f5f8;
+  }
+
+  .install-steps {
+    margin: 1rem 0 0.5rem;
+    padding-left: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #4b5263);
+  }
+
+  .install-steps li {
+    margin-bottom: 0.35rem;
+  }
+
+  .install-note {
+    font-size: 0.82rem;
+    color: var(--text-secondary, #6b7280);
+    margin: 0.4rem 0 0;
+  }
+
+  /* Preview | The file Sub-Tabs */
+  .sub-tabs {
+    display: flex;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.12));
+    margin-bottom: 1rem;
+  }
+
+  .sub-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.5rem 0.15rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary, #6b7280);
+    cursor: pointer;
+    margin-bottom: -1px;
+  }
+
+  .sub-tab.active {
+    color: var(--text-primary, #1a1d34);
+    border-bottom-color: var(--text-primary, #1a1d34);
+  }
+
+  .preview-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.12));
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .preview-title {
+    font-size: 1.25rem;
+    margin: 0 0 0.6rem;
+    color: #1a1d34;
+  }
+
+  .preview-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #4b5263;
+    margin: 0 0 1.25rem;
+  }
+
+  .preview-block {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(26, 29, 52, 0.08);
+  }
+
+  .preview-block h4 {
+    font-size: 0.98rem;
+    margin: 0 0 0.65rem;
+    color: #1a1d34;
+  }
+
+  .preview-ol,
+  .preview-ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #2f3545;
+  }
+
+  .preview-ol li,
+  .preview-ul li {
+    margin-bottom: 0.4rem;
+  }
+
+  .prose-wrap {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.12));
+  }
+
+  /* Right Sidebar */
+  .skill-sidebar {
+    position: sticky;
+    top: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.1));
+  }
+
+  @media (max-width: 900px) {
+    .skill-sidebar {
+      position: static;
+      padding-left: 0;
+      border-left: none;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle, rgba(26, 29, 52, 0.1));
+    }
+  }
+
+  .sidebar-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary, #6b7280);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  .sidebar-cat-link {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a3a5f;
+    text-decoration: none;
+  }
+
+  .sidebar-cat-link:hover {
+    text-decoration: underline;
+  }
+
+  .sidebar-dl-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #9A5536;
+  }
+
+  .disk-tree {
+    background: #f6f7f9;
+    border: 1px solid rgba(26, 29, 52, 0.08);
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: #2f3545;
+    word-break: break-all;
+  }
+
+  .tree-root {
+    font-weight: 700;
+    color: #1a1d34;
+  }
+
+  .tree-sub {
+    padding-left: 1rem;
+  }
+</style>

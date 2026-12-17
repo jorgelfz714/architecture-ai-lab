@@ -23,6 +23,8 @@ const allPublications = [
     cover: p.data.coverImage || '/graphics/cover-aec-benchmark.jpg',
     desc: p.data.description,
     topics: p.data.topics || ['Workflows & Strategy'],
+    downloads: p.data.downloads ?? 0,
+    slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'experiments'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...work.map(p => ({
@@ -33,6 +35,8 @@ const allPublications = [
     cover: p.data.coverImage || '/graphics/cover-urban-classification.jpg',
     desc: p.data.description,
     topics: p.data.topics || ['Plans & Sections'],
+    downloads: p.data.downloads ?? 0,
+    slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'tools', 'work'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...resources.map(p => ({
@@ -43,6 +47,8 @@ const allPublications = [
     cover: p.data.coverImage || '/graphics/cover-normativa-protocol.jpg',
     desc: p.data.description,
     topics: p.data.topics || ['Codes & Audits'],
+    downloads: p.data.downloads ?? 0,
+    slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'workflows', 'skills', 'resources'].filter(Boolean).join(' ').toLowerCase(),
   })),
   ...notes.map(p => ({
@@ -53,9 +59,11 @@ const allPublications = [
     cover: p.data.coverImage || '/graphics/cover-manifiesto-laboratorio.jpg',
     desc: p.data.description,
     topics: p.data.topics || ['Workflows & Strategy'],
+    downloads: p.data.downloads ?? 0,
+    slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'manifesto'].filter(Boolean).join(' ').toLowerCase(),
   })),
-];
+].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
 
 const topicOptions = Array.from(
   new Set(allPublications.flatMap((p) => p.topics || []))
@@ -1037,7 +1045,7 @@ const topicOptions = Array.from(
 
     .pub-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 0.7fr) 16px;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.75fr) minmax(0, 0.7fr) auto 16px;
       gap: 12px;
       align-items: center;
       padding: 14px 0;
@@ -1058,6 +1066,18 @@ const topicOptions = Array.from(
     }
     .pub-row-status {
       color: var(--ink-muted);
+    }
+    .pub-row-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F4E9E3;
+      color: #9A5536;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
     .pub-row-arrow {
       text-align: right;
@@ -1389,6 +1409,7 @@ const topicOptions = Array.from(
                     <span>{pub.title}</span>
                     <span class="pub-row-cat">{pub.category}</span>
                     <span class="pub-row-status">{pub.topics[0] || pub.status}</span>
+                    <span class="pub-row-dl mono" data-dl-slug={pub.slug} data-dl-base={pub.downloads}>&darr; <span class="dl-count">{pub.downloads}</span></span>
                     <span class="pub-row-arrow">▸</span>
                   </a>
                 ))}
@@ -1458,7 +1479,7 @@ const topicOptions = Array.from(
                       data-search={pub.searchBlob}
                     >
                       <span class="sticky-result-title">{pub.title}</span>
-                      <span class="sticky-result-cat">{pub.category}</span>
+                      <span class="sticky-result-cat">{pub.category} &middot; &darr; {pub.downloads}</span>
                     </a>
                   ))}
                   <div class="sticky-results-empty" id="sticky-results-empty" hidden>

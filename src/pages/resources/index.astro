@@ -42,6 +42,8 @@ const sortedResources = allResources.sort((a, b) => b.data.date.localeCompare(a.
             idCode={item.data.idCode}
             readingTime={item.data.readingTime}
             coverImage={item.data.coverImage}
+            downloads={item.data.downloads ?? 0}
+            slug={item.id}
           />
         ))}
       </div>

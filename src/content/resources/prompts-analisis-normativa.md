@@ -15,6 +15,7 @@ topics:
 status: "published"
 featured: true
 resourceType: "Prompt Guide"
+downloads: 121
 coverImage: "/graphics/cover-normativa-protocol.jpg"
 ---
 

@@ -18,6 +18,7 @@ topics:
 status: "published"
 featured: true
 resourceType: "pyRevit + AI Pipeline"
+downloads: 162
 coverImage: "/graphics/cover-revit-consistent-renders.jpg"
 ---
 

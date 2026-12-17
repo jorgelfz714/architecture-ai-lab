@@ -25,6 +25,7 @@ tools:
   - "Brief Review"
   - "Design Narrative"
   - "Phasing Study"
+downloads: 96
 coverImage: "/graphics/cover-narrative-phasing-exp.jpg"
 ---
 

@@ -18,6 +18,7 @@ topics:
 status: "published"
 featured: true
 resourceType: "Agent Setup"
+downloads: 134
 coverImage: "/graphics/cover-project-agent-setup.jpg"
 ---
 

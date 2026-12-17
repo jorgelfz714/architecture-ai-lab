@@ -36,6 +36,7 @@ tags:
   - "IA"
 status: "draft" | "ready" | "published"
 featured: false
+downloads: 0
 coverImage: "/graphics/cover-<slug>.jpg"
 ---
 ```

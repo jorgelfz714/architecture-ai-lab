@@ -18,6 +18,7 @@ topics:
 status: "published"
 featured: false
 resourceType: "Review Protocol"
+downloads: 224
 coverImage: "/graphics/cover-design-critic-agent.jpg"
 ---
 

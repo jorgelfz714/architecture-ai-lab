@@ -45,6 +45,8 @@ const sortedExperiments = allExperiments.sort((a, b) => b.data.date.localeCompar
             idCode={item.data.idCode}
             readingTime={item.data.readingTime}
             coverImage={item.data.coverImage}
+            downloads={item.data.downloads ?? 0}
+            slug={item.id}
           />
         ))}
       </div>

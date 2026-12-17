@@ -17,6 +17,7 @@ topics:
 status: "published"
 featured: true
 resourceType: "MCP Connection Guide"
+downloads: 186
 coverImage: "/graphics/cover-revit-claude-mcp.jpg"
 ---
 

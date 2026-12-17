@@ -10,6 +10,8 @@ interface Props {
   idCode?: string;
   isFeatured?: boolean;
   coverImage?: string;
+  downloads?: number;
+  slug?: string;
 }
 
 const {
@@ -22,8 +24,11 @@ const {
   readingTime = "10 min read",
   idCode,
   isFeatured = false,
-  coverImage
+  coverImage,
+  downloads = 0,
+  slug
 } = Astro.props;
+const resolvedSlug = slug || href.split('/').filter(Boolean).pop() || '';
 ---
 
 <article class={`auralis-card g-card-item ${isFeatured ? 'featured' : ''}`}>
@@ -60,13 +65,19 @@ const {
     </div>
 
     <div class="card-bottom">
-      {tags.length > 0 && (
-        <div class="tag-list">
-          {tags.slice(0, 3).map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
-        </div>
-      )}
+      <div class="card-bottom-left">
+        <span class="dl-pill mono" data-dl-slug={resolvedSlug} data-dl-base={downloads} title="Downloads / Installs">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="dl-count">{downloads}</span>
+        </span>
+        {tags.length > 0 && (
+          <div class="tag-list">
+            {tags.slice(0, 2).map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
       <a href={href} class="card-arrow" aria-label={`Leer ${title}`}>
         <span>Read</span>
       </a>
@@ -231,6 +242,26 @@ const {
     padding-top: 12px;
     border-top: 1px solid #DCDCD6;
     gap: 10px;
+  }
+
+  .card-bottom-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F4E9E3;
+    color: #9A5536;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
   }
 
   .tag-list {

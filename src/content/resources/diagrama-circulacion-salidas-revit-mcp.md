@@ -18,6 +18,7 @@ topics:
 status: "published"
 featured: true
 resourceType: "Skill & MCP Workflow"
+downloads: 198
 coverImage: "/graphics/cover-revit-circulation-skill.jpg"
 ---
 

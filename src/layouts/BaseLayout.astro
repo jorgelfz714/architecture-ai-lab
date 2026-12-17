@@ -185,5 +185,19 @@ const navItems = [
         }
       </script>
     )}
+    <script is:inline>
+      (function () {
+        document.querySelectorAll('[data-dl-slug][data-dl-base]').forEach(function (el) {
+          var slug = el.getAttribute('data-dl-slug');
+          var base = parseInt(el.getAttribute('data-dl-base') || '0', 10) || 0;
+          var extra = 0;
+          try {
+            extra = parseInt(localStorage.getItem('ael_dl_' + slug) || '0', 10) || 0;
+          } catch (e) {}
+          var countEl = el.querySelector('.dl-count');
+          if (countEl) countEl.textContent = String(base + extra);
+        });
+      })();
+    </script>
   </body>
 </html>

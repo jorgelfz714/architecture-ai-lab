@@ -21,6 +21,7 @@ idCode: "EXP_004"
 readingTime: "14 min read"
 peerReviewed: true
 doi: "10.1038/arch.ai.2026.042"
+downloads: 155
 coverImage: "/graphics/cover-aec-benchmark.jpg"
 tools:
   - "Gemini 2.5 Pro"

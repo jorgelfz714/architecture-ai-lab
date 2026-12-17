@@ -16,6 +16,7 @@ topics:
   - "Site & Urban"
 status: "published"
 featured: true
+downloads: 142
 coverImage: "/graphics/cover-site-analysis-tool.jpg"
 ---
 

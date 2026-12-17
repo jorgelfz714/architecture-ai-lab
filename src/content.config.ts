@@ -15,6 +15,7 @@ const workCollection = defineCollection({
     topics: z.array(z.string()).default([]),
     status: z.enum(['draft', 'ready', 'published']).default('draft'),
     featured: z.boolean().default(false),
+    downloads: z.number().int().nonnegative().default(0),
     coverImage: z.string().optional(),
   }),
 });
@@ -39,6 +40,7 @@ const experimentsCollection = defineCollection({
     readingTime: z.string().optional(),
     peerReviewed: z.boolean().default(true),
     doi: z.string().optional(),
+    downloads: z.number().int().nonnegative().default(0),
     coverImage: z.string().optional(),
   }),
 });
@@ -57,6 +59,7 @@ const notesCollection = defineCollection({
     topics: z.array(z.string()).default([]),
     status: z.enum(['draft', 'ready', 'published']).default('draft'),
     featured: z.boolean().default(false),
+    downloads: z.number().int().nonnegative().default(0),
     coverImage: z.string().optional(),
   }),
 });
@@ -76,6 +79,7 @@ const resourcesCollection = defineCollection({
     status: z.enum(['draft', 'ready', 'published']).default('draft'),
     featured: z.boolean().default(false),
     resourceType: z.string().optional(),
+    downloads: z.number().int().nonnegative().default(0),
     coverImage: z.string().optional(),
   }),
 });

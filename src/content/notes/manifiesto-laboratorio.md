@@ -13,6 +13,7 @@ topics:
   - "Workflows & Strategy"
 status: "published"
 featured: true
+downloads: 72
 coverImage: "/graphics/cover-manifiesto-laboratorio.jpg"
 ---
 

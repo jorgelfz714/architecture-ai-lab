@@ -14,6 +14,7 @@ topics:
   - "Plans & Sections"
 status: "published"
 featured: true
+downloads: 84
 coverImage: "/graphics/cover-urban-classification.jpg"
 ---
 
