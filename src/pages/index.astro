@@ -870,7 +870,13 @@ const topicOptions = Array.from(
     .media-meta {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
+    }
+    .media-desc {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-soft, #5C5F6E);
     }
 
     /* Benchmark metrics strip inside EXP_004 card */
@@ -1570,6 +1576,7 @@ const topicOptions = Array.from(
                     <div class="media-meta">
                       <span class="t-eyebrow-muted">Tool &middot; Prototype</span>
                       <span class="t-eyebrow">{featuredTool.data.title}</span>
+                      <p class="media-desc">{featuredTool.data.description}</p>
                     </div>
                   </a>
                 )}
@@ -1582,6 +1589,7 @@ const topicOptions = Array.from(
                     <div class="media-meta">
                       <span class="t-eyebrow-muted">About &middot; Lab Manifesto</span>
                       <span class="t-eyebrow">Architecture &amp; AI</span>
+                      <p class="media-desc">{manifestoNote.data.description}</p>
                     </div>
                   </a>
                 )}
@@ -1617,6 +1625,7 @@ const topicOptions = Array.from(
                     <div class="media-meta">
                       <span class="t-eyebrow-muted">Workflow &middot; Zoning RAG</span>
                       <span class="t-eyebrow">{featuredWorkflow.data.title}</span>
+                      <p class="media-desc">{featuredWorkflow.data.description}</p>
                     </div>
                   </a>
                 )}
@@ -1629,6 +1638,7 @@ const topicOptions = Array.from(
                     <div class="media-meta">
                       <span class="t-eyebrow-muted">Workflow &middot; Scalable Pipeline</span>
                       <span class="t-eyebrow">{frameworkExp.data.title}</span>
+                      <p class="media-desc">{frameworkExp.data.description}</p>
                     </div>
                   </a>
                 )}
@@ -1663,6 +1673,7 @@ const topicOptions = Array.from(
                   <div class="media-meta">
                     <span class="t-eyebrow-muted">EXP_004 &middot; Peer-Reviewed Benchmark</span>
                     <span class="t-eyebrow">{featuredExp.data.title}</span>
+                    <p class="media-desc">{featuredExp.data.description}</p>
                   </div>
                 </a>
               )}
