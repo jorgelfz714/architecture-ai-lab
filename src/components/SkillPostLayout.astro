@@ -109,7 +109,11 @@ const skillFileContent = mdMatch
   ? mdMatch[1].trim()
   : `---\nname: ${slug}\ndescription: ${entry.data.description}\n---\n\n# ${entry.data.title} (/${slug})\n\n## Steps\n${previewSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n## Rules\n${previewRules.map((r) => `- ${r}`).join('\n')}`;
 
-const terminalInstallCmd = `mkdir -p .claude/skills/${slug}/scripts\n# Guarda SKILL.md en .claude/skills/${slug}/SKILL.md\n${hasPython ? `# Guarda ${scriptFileName} en .claude/skills/${slug}/scripts/${scriptFileName}\n` : ''}claude "/${slug}"`;
+const terminalInstallCmdEn = `mkdir -p .claude/skills/${slug}/scripts\n# Save SKILL.md to .claude/skills/${slug}/SKILL.md\n${hasPython ? `# Save ${scriptFileName} to .claude/skills/${slug}/scripts/${scriptFileName}\n` : ''}claude "/${slug}"`;
+const terminalInstallCmdEs = `mkdir -p .claude/skills/${slug}/scripts\n# Guarda SKILL.md en .claude/skills/${slug}/SKILL.md\n${hasPython ? `# Guarda ${scriptFileName} en .claude/skills/${slug}/scripts/${scriptFileName}\n` : ''}claude "/${slug}"`;
+
+const titleEn = entry.data.titleEn || entry.data.title;
+const titleEs = entry.data.titleEs || entry.data.title;
 
 const filePreviewTabContent = pyCodeMatch
   ? `${skillFileContent}\n\n# --- scripts/${scriptFileName} ---\n${pyCodeMatch[1].trim()}`
@@ -130,7 +134,7 @@ const filePreviewTabContent = pyCodeMatch
         <time datetime={entry.data.date}>{entry.data.date}</time>
       </div>
 
-      <h1 class="skill-title">
+      <h1 class="skill-title" data-en={titleEn} data-es={titleEs}>
         {entry.data.title}
       </h1>
 
@@ -139,7 +143,9 @@ const filePreviewTabContent = pyCodeMatch
       </p>
 
       <p class="skill-cmd-hint">
-        Once installed, type <code class="inline-cmd">/{slug}</code> in Claude to run it. It never loads on its own.
+        <span data-en="Once installed, type" data-es="Una vez instalado, escribe">Once installed, type</span>{' '}
+        <code class="inline-cmd">/{slug}</code>{' '}
+        <span data-en="in Claude to run it. It never loads on its own." data-es="en Claude para ejecutarlo. Nunca se carga solo.">in Claude to run it. It never loads on its own.</span>
       </p>
 
       {(entry.data.question || entry.data.tools) && (
@@ -179,13 +185,13 @@ const filePreviewTabContent = pyCodeMatch
       <div class="skill-main">
         <!-- 1. Install just this one (Claude app | In your terminal) -->
         <section class="skill-section" aria-label="Installation modes">
-          <h2 class="skill-section-heading">Install just this one</h2>
+          <h2 class="skill-section-heading" data-en="Install just this one" data-es="Instalar solo este">Install just this one</h2>
 
           <div class="mode-tabs" role="tablist" data-tab-group="install">
             <button type="button" class="mode-tab active" data-tab-target="install-claude-app" role="tab" aria-selected="true">
               Claude app
             </button>
-            <button type="button" class="mode-tab" data-tab-target="install-terminal" role="tab" aria-selected="false">
+            <button type="button" class="mode-tab" data-tab-target="install-terminal" role="tab" aria-selected="false" data-en="In your terminal" data-es="En tu terminal">
               In your terminal
             </button>
           </div>
@@ -194,54 +200,54 @@ const filePreviewTabContent = pyCodeMatch
             <div class="dark-code-card">
               <div class="dark-code-head">
                 <span class="mono">claude_desktop_config.json (MCP + Skill)</span>
-                <button type="button" class="copy-btn" data-copy-target="code-claude-app">Copy</button>
+                <button type="button" class="copy-btn" data-copy-target="code-claude-app" data-en="Copy" data-es="Copiar">Copy</button>
               </div>
               <pre id="code-claude-app"><code>{mcpJsonBlock}</code></pre>
             </div>
             <ol class="install-steps">
-              <li>In the Claude app, open <strong>Settings &gt; Developer &gt; Edit Config</strong> and paste the MCP configuration above (and load the skill folder in <strong>Customize &gt; Plugins / Skills</strong>).</li>
-              <li>Save the configuration and restart Claude Desktop.</li>
-              <li>Type <code>/{slug}</code> in any chat to run the workflow on your project.</li>
+              <li data-en="In the Claude app, open Settings > Developer > Edit Config and paste the MCP configuration above (and load the skill folder in Customize > Plugins / Skills)." data-es="En la app de Claude, abre Settings > Developer > Edit Config y pega la configuración MCP arriba (y carga la carpeta del skill en Customize > Plugins / Skills).">In the Claude app, open <strong>Settings &gt; Developer &gt; Edit Config</strong> and paste the MCP configuration above (and load the skill folder in <strong>Customize &gt; Plugins / Skills</strong>).</li>
+              <li data-en="Save the configuration and restart Claude Desktop." data-es="Guarda la configuración y reinicia Claude Desktop.">Save the configuration and restart Claude Desktop.</li>
+              <li><span data-en="Type" data-es="Escribe">Type</span> <code>/{slug}</code> <span data-en="in any chat to run the workflow on your project." data-es="en cualquier chat para ejecutar el flujo en tu proyecto.">in any chat to run the workflow on your project.</span></li>
             </ol>
-            <p class="install-note">Works in Chat, Cowork and the Code tab. Also appears in Claude Code on your next session.</p>
+            <p class="install-note" data-en="Works in Chat, Cowork and the Code tab. Also appears in Claude Code on your next session." data-es="Funciona en Chat, Cowork y la pestaña Code. También aparece en Claude Code en tu próxima sesión.">Works in Chat, Cowork and the Code tab. Also appears in Claude Code on your next session.</p>
           </div>
 
           <div class="mode-panel" id="install-terminal" data-tab-panel="install" hidden>
             <div class="dark-code-card">
               <div class="dark-code-head">
-                <span class="mono">Run in your terminal</span>
-                <button type="button" class="copy-btn" data-copy-target="code-terminal">Copy</button>
+                <span class="mono" data-en="Run in your terminal" data-es="Ejecutar en tu terminal">Run in your terminal</span>
+                <button type="button" class="copy-btn" data-copy-target="code-terminal" data-en="Copy" data-es="Copiar">Copy</button>
               </div>
-              <pre id="code-terminal"><code>{terminalInstallCmd}</code></pre>
+              <pre id="code-terminal"><code data-code-en={terminalInstallCmdEn} data-code-es={terminalInstallCmdEs}>{terminalInstallCmdEn}</code></pre>
             </div>
             <ol class="install-steps">
-              <li>Open <strong>Claude Code</strong> — the terminal version or the desktop app, either one.</li>
-              <li>Create <code>.claude/skills/{slug}/SKILL.md</code>{hasPython ? ` and save scripts/${scriptFileName}` : ''} using the files below.</li>
-              <li>Restart Claude Code and type <code>/{slug}</code>. That's the whole install.</li>
+              <li data-en="Open Claude Code — the terminal version or the desktop app, either one." data-es="Abre Claude Code — la versión de terminal o la aplicación de escritorio, cualquiera de las dos.">Open <strong>Claude Code</strong> — the terminal version or the desktop app, either one.</li>
+              <li><span data-en="Create" data-es="Crea">Create</span> <code>.claude/skills/{slug}/SKILL.md</code>{hasPython ? (<>{' '}<span data-en="and save" data-es="y guarda">and save</span>{' '}<code>scripts/{scriptFileName}</code></>) : ''} <span data-en="using the files below." data-es="usando los archivos de abajo.">using the files below.</span></li>
+              <li><span data-en="Restart Claude Code and type" data-es="Reinicia Claude Code y escribe">Restart Claude Code and type</span> <code>/{slug}</code><span data-en=". That's the whole install." data-es=". Esa es toda la instalación.">. That's the whole install.</span></li>
             </ol>
           </div>
         </section>
 
         <!-- 2. What this skill does (Preview | The file) -->
         <section class="skill-section" aria-label="Skill specification">
-          <h2 class="skill-section-heading">What this skill does</h2>
+          <h2 class="skill-section-heading" data-en="What this skill does" data-es="Qué hace este skill">What this skill does</h2>
 
           <div class="sub-tabs" role="tablist" data-tab-group="spec">
-            <button type="button" class="sub-tab active" data-tab-target="spec-preview" role="tab" aria-selected="true">
+            <button type="button" class="sub-tab active" data-tab-target="spec-preview" role="tab" aria-selected="true" data-en="Preview" data-es="Vista previa">
               Preview
             </button>
-            <button type="button" class="sub-tab" data-tab-target="spec-file" role="tab" aria-selected="false">
+            <button type="button" class="sub-tab" data-tab-target="spec-file" role="tab" aria-selected="false" data-en="The file" data-es="El archivo">
               The file
             </button>
           </div>
 
           <div class="spec-panel active" id="spec-preview" data-tab-panel="spec">
             <div class="preview-card">
-              <h3 class="preview-title">{entry.data.title} (<code>/{slug}</code>)</h3>
+              <h3 class="preview-title"><span data-en={titleEn} data-es={titleEs}>{entry.data.title}</span> (<code>/{slug}</code>)</h3>
               <p class="preview-desc">{entry.data.description}</p>
 
               <div class="preview-block">
-                <h4>Steps</h4>
+                <h4 data-en="Steps" data-es="Pasos">Steps</h4>
                 <ol class="preview-ol">
                   {previewSteps.map((step) => (
                     <li>{step}</li>
@@ -250,7 +256,7 @@ const filePreviewTabContent = pyCodeMatch
               </div>
 
               <div class="preview-block">
-                <h4>Rules</h4>
+                <h4 data-en="Rules" data-es="Reglas">Rules</h4>
                 <ul class="preview-ul">
                   {previewRules.map((rule) => (
                     <li>{rule}</li>
@@ -264,7 +270,7 @@ const filePreviewTabContent = pyCodeMatch
             <div class="dark-code-card">
               <div class="dark-code-head">
                 <span class="mono">.claude/skills/{slug}/SKILL.md{hasPython ? ` + scripts/${scriptFileName}` : ''}</span>
-                <button type="button" class="copy-btn" data-copy-target="code-skill-file">Copy</button>
+                <button type="button" class="copy-btn" data-copy-target="code-skill-file" data-en="Copy" data-es="Copiar">Copy</button>
               </div>
               <pre id="code-skill-file"><code>{filePreviewTabContent}</code></pre>
             </div>
@@ -282,12 +288,12 @@ const filePreviewTabContent = pyCodeMatch
       <!-- Right Sidebar -->
       <aside class="skill-sidebar" aria-label="Skill metadata and files">
         <div class="sidebar-group">
-          <div class="sidebar-label">Category</div>
+          <div class="sidebar-label" data-en="Category" data-es="Categoría">Category</div>
           <a href={backHref} class="sidebar-cat-link">{categoryLabel}</a>
         </div>
 
         <div class="sidebar-group">
-          <div class="sidebar-label">Downloads</div>
+          <div class="sidebar-label" data-en="Downloads" data-es="Descargas">Downloads</div>
           <div class="sidebar-dl-row mono" data-dl-slug={slug} data-dl-base={downloads}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span class="dl-count" id="post-dl-count">{downloads}</span>
@@ -296,7 +302,7 @@ const filePreviewTabContent = pyCodeMatch
 
         {entry.data.tags && entry.data.tags.length > 0 && (
           <div class="sidebar-group">
-            <div class="sidebar-label">Tags</div>
+            <div class="sidebar-label" data-en="Tags" data-es="Etiquetas">Tags</div>
             <div class="tag-list">
               {entry.data.tags.map((tag: string) => (
                 <span class="tag">{tag}</span>
@@ -307,7 +313,7 @@ const filePreviewTabContent = pyCodeMatch
 
         {entry.data.topics && entry.data.topics.length > 0 && (
           <div class="sidebar-group">
-            <div class="sidebar-label">Topics</div>
+            <div class="sidebar-label" data-en="Topics" data-es="Temas">Topics</div>
             <div class="tag-list">
               {entry.data.topics.map((topic: string) => (
                 <span class="tag">{topic}</span>
@@ -317,7 +323,7 @@ const filePreviewTabContent = pyCodeMatch
         )}
 
         <div class="sidebar-group">
-          <div class="sidebar-label">Files it puts on your disk</div>
+          <div class="sidebar-label" data-en="Files it puts on your disk" data-es="Archivos en tu disco">Files it puts on your disk</div>
           <div class="disk-tree mono">
             <div class="tree-root">.claude/skills/{slug}/</div>
             <div class="tree-item">├── SKILL.md</div>
@@ -352,6 +358,27 @@ const filePreviewTabContent = pyCodeMatch
       if (dlEl) dlEl.textContent = String(baseDownloads + getExtra());
     }
     renderDl();
+
+    function applySkillLang(lang) {
+      var attr = lang === 'es' ? 'data-es' : 'data-en';
+      document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
+        var val = el.getAttribute(attr);
+        if (val !== null) el.textContent = val;
+      });
+      var codeAttr = lang === 'es' ? 'data-code-es' : 'data-code-en';
+      document.querySelectorAll('[data-code-en][data-code-es]').forEach(function (el) {
+        var val = el.getAttribute(codeAttr);
+        if (val !== null) el.textContent = val;
+      });
+    }
+
+    var defaultLang = (document.documentElement.lang || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+    var savedLang = defaultLang;
+    try { savedLang = localStorage.getItem('aai_site_lang') || defaultLang; } catch (e) {}
+    applySkillLang(savedLang);
+    window.addEventListener('ael:langchange', function (e) {
+      if (e && e.detail && e.detail.lang) applySkillLang(e.detail.lang);
+    });
 
     document.querySelectorAll('[data-tab-group]').forEach(function (group) {
       var groupName = group.getAttribute('data-tab-group');

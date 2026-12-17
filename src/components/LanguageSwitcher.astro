@@ -297,6 +297,54 @@ const { className = '' } = Astro.props;
     // Store original text nodes once so switching back is lossless
     const originalTextNodes = new WeakMap();
     const originalPlaceholders = new WeakMap();
+    const originalCodeBlocks = new WeakMap();
+
+    const CODE_ES_TO_EN = [
+      ['# Guarda ', '# Save '],
+      [' en .claude/skills/', ' to .claude/skills/'],
+      ['# Descarga red peatonal/viaria alrededor de una dirección o coordenadas', '# Download pedestrian/street network around an address or coordinates'],
+      ['# Detecta zonas de pasillo (verde dominante) o escalera/salida (azul dominante)', '# Detect corridor zones (dominant green) or stair/exit zones (dominant blue)'],
+      ['# Suavizado mínimo de 1 px para evitar dientes de sierra en el borde de máscara', '# Minimal 1 px smoothing to avoid jagged mask edges'],
+      ['# Altura máxima en metros, ej: 15.0', '# Max height in meters, e.g.: 15.0'],
+      ['# Ej: 40.4168 (Madrid) o -12.0464 (Lima)', '# E.g.: 40.4168 (Madrid) or -12.0464 (Lima)'],
+      ['# Ej: "Plaza Mayor, Madrid, Spain"', '# E.g.: "Plaza Mayor, Madrid, Spain"'],
+      ['"Uso: ', '"Usage: '],
+      ['"Argumentos inválidos."', '"Invalid arguments."'],
+      ['Actúa como revisor técnico urbanístico.', 'Act as an urban zoning code technical reviewer.'],
+      ['Actúa como auditor técnico de plantas arquitectónicas.', 'Act as a technical floor plan auditor.'],
+      ['Actúa como arquitecto especialista en implantación bioclimática.', 'Act as an architect specialized in bioclimatic site design.'],
+      ['Actúa como urbanista analítico.', 'Act as an analytical urban planner.'],
+      ['Actúa como un arquitecto senior con 25 años de experiencia', 'Act as a senior architect with 25 years of experience'],
+      ['Reglas estrictas:', 'Strict rules:'],
+      ['Reglas de seguridad', 'Safety rules'],
+      ['Pre-requisitos de herramientas', 'Tool prerequisites'],
+      ['Pasos (`Steps`)', 'Steps'],
+      ['No inventes cotas ni superficies', 'Do not invent dimensions or areas'],
+      ['Devuelve ÚNICAMENTE un JSON válido', 'Return ONLY valid JSON']
+    ];
+
+    function translateCodeBlocks(targetLang) {
+      document.querySelectorAll('pre code').forEach((el) => {
+        if (el.hasAttribute('data-code-en') || el.closest('#lang-switcher')) return;
+        if (!originalCodeBlocks.has(el)) {
+          originalCodeBlocks.set(el, el.textContent || '');
+        }
+        const orig = originalCodeBlocks.get(el);
+        if (targetLang === 'es') {
+          let txt = orig;
+          CODE_ES_TO_EN.forEach(([es, en]) => {
+            if (txt.includes(en)) txt = txt.split(en).join(es);
+          });
+          if (el.textContent !== txt) el.textContent = txt;
+        } else {
+          let txt = orig;
+          CODE_ES_TO_EN.forEach(([es, en]) => {
+            if (txt.includes(es)) txt = txt.split(es).join(en);
+          });
+          if (el.textContent !== txt) el.textContent = txt;
+        }
+      });
+    }
 
     function applyLangBlocks(targetLang) {
       const blocks = document.querySelectorAll('[data-lang-block]');
@@ -316,7 +364,7 @@ const { className = '' } = Astro.props;
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent || parent.closest('#lang-switcher') || parent.closest('[data-lang-block]') || parent.closest('script') || parent.closest('style') || parent.closest('#google_translate_element')) continue;
+        if (!parent || parent.closest('#lang-switcher') || parent.closest('[data-lang-block]') || parent.closest('[data-en][data-es]') || parent.closest('[data-code-en][data-code-es]') || parent.closest('pre') || parent.closest('script') || parent.closest('style') || parent.closest('#google_translate_element')) continue;
         const raw = node.nodeValue;
         if (!raw || !raw.trim()) continue;
         if (!originalTextNodes.has(node)) {
@@ -355,6 +403,8 @@ const { className = '' } = Astro.props;
           el.setAttribute('placeholder', dict[normPh]);
         }
       });
+
+      translateCodeBlocks(targetLang);
     }
 
     function getCookie(name) {
