@@ -54,10 +54,10 @@ coverImage: "/graphics/cover-<slug>.jpg"
 - **Conclusión y Siguientes Pasos:** Aprendizajes aplicables a la arquitectura.
 
 ### Flujo Real con IA, MCP, API y Scripts (Obligatorio en Toda Publicación):
-- Toda publicación técnica (`work`, `resources`, `experiments`) debe demostrar un **flujo de trabajo real con IA** que incluya:
-  1. **Prompt(s) estructurado(s)** con entradas y formato de salida definidos.
-  2. **Scripts completos y ejecutables** (Python/JS) o llamadas **API** reales.
-  3. **Configuración MCP** (`mcpServers` JSON) o **`SKILL.md` / subagente** para enlazar herramientas reales en estudio.
+- Toda publicación técnica (`work`, `resources`, `experiments`) debe demostrar un **flujo de trabajo real con IA** siguiendo la estructura dual:
+  1. **Instalación / Configuración Dual:** instrucciones claras tanto para **Claude App (Desktop)** (`claude_desktop_config.json` / Plugins) como para **Claude Code (Terminal / IDE)** (`.claude/skills/<slug>/` + comando `/slug`).
+  2. **Pre-requisitos MCP y `SKILL.md` completo:** herramientas MCP requeridas, pasos (`Steps`) y reglas de seguridad (`Rules`).
+  3. **Scripts completos y ejecutables** (Python/JS) + **Prompt(s) estructurado(s)** + guía **paso a paso** en proyecto real.
 
 ### Verificación Obligatoria con Agente QA (`Tool-QA Tester`):
 - Antes de publicar o dar por listo cualquier post, **activar un subagente especializado en pruebas** (`invoke_subagent`) que extraiga y ejecute los scripts, valide sintaxis de JSON/MCP/APIs con datos de prueba reales y corrija cualquier fallo encontrado.
