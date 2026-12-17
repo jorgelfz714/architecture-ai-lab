@@ -1,8 +1,8 @@
 ---
-title: "Skill de Circulación y Salidas en Revit: Flujo Dual en Claude App y Claude Code"
-titleEs: "Skill de Circulación y Salidas en Revit: Flujo Dual en Claude App y Claude Code"
-titleEn: "Revit Circulation and Exit Routes Skill: Dual Setup in Claude App and Claude Code"
-description: "Workflow completo con MCP de Revit, generación de máscaras binarias y validación de fidelidad geométrica para dibujar flujos de circulación y evacuación sin alterar la geometría del proyecto."
+title: "Diagrama de Circulación"
+titleEs: "Diagrama de Circulación"
+titleEn: "Circulation Diagram"
+description: "Genera diagramas de circulación y flechas de evacuación únicamente sobre pasillos y escaleras de Revit sin alterar la geometría del proyecto."
 category: "resource"
 lang: "es"
 date: "2026-12-17"

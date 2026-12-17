@@ -51,18 +51,6 @@ const allPublications = [
     slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'workflows', 'skills', 'resources'].filter(Boolean).join(' ').toLowerCase(),
   })),
-  ...notes.map(p => ({
-    title: p.data.title,
-    category: 'Manifesto',
-    status: 'Lab Core',
-    url: `/notes/${p.id}`,
-    cover: p.data.coverImage || '/graphics/cover-manifiesto-laboratorio.jpg',
-    desc: p.data.description,
-    topics: p.data.topics || ['Workflows & Strategy'],
-    downloads: p.data.downloads ?? 0,
-    slug: p.id,
-    searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'manifesto'].filter(Boolean).join(' ').toLowerCase(),
-  })),
 ].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
 
 const topicOptions = Array.from(
@@ -1586,14 +1574,14 @@ const topicOptions = Array.from(
                   </a>
                 )}
                 {manifestoNote && (
-                  <a href={`/notes/${manifestoNote.id}`} class="media-item">
+                  <a href="/about" class="media-item">
                     <div class="media-thumb-box">
-                      <img src={manifestoNote.data.coverImage || '/graphics/cover-manifiesto-laboratorio.jpg'} alt={manifestoNote.data.title} loading="lazy" />
-                      <span class="media-overlay-cta">Read Manifesto &rarr;</span>
+                      <img src={manifestoNote.data.coverImage || '/graphics/cover-manifiesto-laboratorio.jpg'} alt="About Architecture AI Lab" loading="lazy" />
+                      <span class="media-overlay-cta">About &amp; Manifesto &rarr;</span>
                     </div>
                     <div class="media-meta">
-                      <span class="t-eyebrow-muted">Lab Core &middot; Manifesto</span>
-                      <span class="t-eyebrow">{manifestoNote.data.title}</span>
+                      <span class="t-eyebrow-muted">About &middot; Lab Manifesto</span>
+                      <span class="t-eyebrow">Architecture &amp; AI</span>
                     </div>
                   </a>
                 )}

@@ -1,8 +1,8 @@
 ---
-title: "Renders Consistentes con IA desde Vistas de Revit (Sin Inventar el Edificio)"
-titleEs: "Renders Consistentes con IA desde Vistas de Revit (Sin Inventar el Edificio)"
-titleEn: "Consistent AI Renders from Revit Views (Without Inventing the Building)"
-description: "Cómo construir un add-in en pyRevit que empaqueta múltiples vistas 3D sin márgenes y lee los materiales del modelo BIM para generar renders coherentes entre sí."
+title: "Renders Consistentes"
+titleEs: "Renders Consistentes"
+titleEn: "Consistent Renders"
+description: "Empaqueta múltiples vistas de Revit en láminas sin márgenes para mantener coherencia visual e iluminación al renderizar con IA."
 category: "resource"
 lang: "es"
 date: "2026-12-02"

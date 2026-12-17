@@ -1,24 +1,22 @@
 ---
-import { getCollection, render } from 'astro:content';
-import SkillPostLayout from '../../components/SkillPostLayout.astro';
+import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   const entries = await getCollection('notes');
   return entries.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry },
   }));
 }
-
-const { entry } = Astro.props;
-const { Content } = await render(entry);
 ---
-
-<SkillPostLayout
-  entry={entry}
-  backHref="/notes"
-  backLabel="Core"
-  categoryLabel="Core"
->
-  <Content />
-</SkillPostLayout>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0;url=/about" />
+  <title>Redirecting to About…</title>
+  <script is:inline>window.location.replace('/about');</script>
+</head>
+<body>
+  <p>The Lab Manifesto lives in <a href="/about">About</a>.</p>
+</body>
+</html>

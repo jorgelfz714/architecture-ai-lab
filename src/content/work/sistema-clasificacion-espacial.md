@@ -1,8 +1,8 @@
 ---
-title: "Sistema Algorítmico de Clasificación Espacial para Tejidos Urbanos"
-titleEs: "Sistema Algorítmico de Clasificación Espacial para Tejidos Urbanos"
-titleEn: "Algorithmic Spatial Classification System for Urban Fabrics"
-description: "Investigación sobre la categorización automatizada de morfologías urbanas utilizando grafos y modelos espaciales."
+title: "Clasificación Urbana"
+titleEs: "Clasificación Urbana"
+titleEn: "Urban Graph Audit"
+description: "Construye grafos viarios de OpenStreetMap y calcula centralidad e integración espacial para diagnosticar tejidos urbanos."
 category: "work"
 date: "2026-09-18"
 tags:

@@ -34,7 +34,7 @@ const graphData = {
     { id: 'cat-tools', label: 'TOOLS', labelEn: 'TOOLS', labelEs: 'HERRAMIENTAS', category: 'work', desc: 'Algorithmic applications & spatial utilities' },
     { id: 'cat-workflows', label: 'WORKFLOWS', labelEn: 'WORKFLOWS', labelEs: 'FLUJOS', category: 'resources', desc: 'Connected computational pipelines (GH, Ladybug, Python)' },
     { id: 'cat-experiments', label: 'EXPERIMENTS', labelEn: 'EXPERIMENTS', labelEs: 'EXPERIMENTOS', category: 'experiments', desc: 'Empirical stress-testing & topological benchmarks' },
-    { id: 'cat-notes', label: 'MANIFESTO', labelEn: 'MANIFESTO', labelEs: 'MANIFIESTO', category: 'notes', desc: 'Epistemology, physical truth & lab manifestos' }
+    { id: 'cat-notes', label: 'ABOUT', labelEn: 'ABOUT', labelEs: 'ACERCA DE', category: 'notes', url: '/about', desc: 'Lab manifesto, mission & direction by Jorge Ludeña' }
   ],
   posts: [
     ...experiments.map(e => ({
@@ -75,19 +75,6 @@ const graphData = {
       desc: r.data.description,
       tags: r.data.tags || [],
       status: r.data.status || 'Available'
-    })),
-    ...notes.map(n => ({
-      id: `note-${n.id}`,
-      label: n.data.title.length > 30 ? n.data.title.slice(0, 28) + '…' : n.data.title,
-      fullTitle: n.data.title,
-      titleEs: n.data.titleEs || n.data.title,
-      titleEn: n.data.titleEn || n.data.title,
-      category: 'notes',
-      catId: 'cat-notes',
-      url: `/notes/${n.id}`,
-      desc: n.data.description,
-      tags: n.data.tags || [],
-      status: n.data.status || 'Lab Core'
     }))
   ]
 };

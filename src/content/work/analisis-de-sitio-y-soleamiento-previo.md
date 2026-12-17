@@ -1,8 +1,8 @@
 ---
-title: "Sistema de Análisis de Sitio, Soleamiento y Condicionantes Previos al Trazado"
-titleEs: "Sistema de Análisis de Sitio, Soleamiento y Condicionantes Previos al Trazado"
-titleEn: "Site Analysis, Solar Shadow, and Pre-Design Constraints System"
-description: "Utilidad computacional para leer topografía, trayectorias solares, alcance de sombras y ganancia de luz natural antes de dibujar la primera línea del proyecto."
+title: "Análisis de Sitio"
+titleEs: "Análisis de Sitio"
+titleEn: "Site Analysis"
+description: "Calcula trayectorias solares, alcance de sombras y profundidad de luz natural sobre la parcela antes de iniciar el volumen en BIM."
 category: "work"
 lang: "es"
 date: "2026-12-02"
