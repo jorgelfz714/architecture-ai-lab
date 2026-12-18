@@ -3,10 +3,21 @@ import { getCollection } from 'astro:content';
 import KnowledgeGraph from '../components/KnowledgeGraph.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 
-const experiments = await getCollection('experiments');
-const work = await getCollection('work');
+const experiments = (await getCollection('experiments')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const work = (await getCollection('work')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const notes = await getCollection('notes');
-const resources = await getCollection('resources');
+const resources = (await getCollection('resources')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const newestOrder = [
+  'diseno-estacionamientos-reticula',
+  'render-8k-vista-revit-mcp',
+  'diagrama-programa-planta-revit-mcp',
+  'diagrama-circulacion-salidas-revit-mcp',
+];
+function recencyRank(slug: string): number {
+  const idx = newestOrder.indexOf(slug);
+  return idx === -1 ? 999 : idx;
+}
 
 const featuredExp = experiments.find(e => e.id.includes('where-ai-actually-works-in-aec')) || experiments[0];
 const frameworkExp = experiments.find(e => e.id.includes('conceptual-framework')) || experiments[1];
@@ -26,6 +37,7 @@ const allPublications = [
     desc: p.data.description,
     topics: p.data.topics || ['Workflows & Strategy'],
     downloads: p.data.downloads ?? 0,
+    date: p.data.date,
     slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'experiments'].filter(Boolean).join(' ').toLowerCase(),
   })),
@@ -40,6 +52,7 @@ const allPublications = [
     desc: p.data.description,
     topics: p.data.topics || ['Plans & Sections'],
     downloads: p.data.downloads ?? 0,
+    date: p.data.date,
     slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'tools', 'work'].filter(Boolean).join(' ').toLowerCase(),
   })),
@@ -54,10 +67,17 @@ const allPublications = [
     desc: p.data.description,
     topics: p.data.topics || ['Codes & Audits'],
     downloads: p.data.downloads ?? 0,
+    date: p.data.date,
     slug: p.id,
     searchBlob: [p.data.title, p.data.titleEs, p.data.titleEn, p.data.description, ...(p.data.tags || []), ...(p.data.topics || []), 'workflows', 'skills', 'resources'].filter(Boolean).join(' ').toLowerCase(),
   })),
-].sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+].sort((a, b) => {
+  const d = (b.date || '').localeCompare(a.date || '');
+  if (d !== 0) return d;
+  const r = recencyRank(a.slug) - recencyRank(b.slug);
+  if (r !== 0) return r;
+  return (b.downloads || 0) - (a.downloads || 0);
+});
 
 const topicOptions = Array.from(
   new Set(allPublications.flatMap((p) => p.topics || []))
