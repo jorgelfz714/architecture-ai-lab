@@ -249,6 +249,8 @@ const { className = '' } = Astro.props;
       'Design Critic': 'Crítica de Diseño',
       'Circulation Diagram': 'Diagrama de Circulación',
       'Plan Diagram': 'Diagrama de Planta',
+      '8K Revit Render': 'Render 8K Revit',
+      'Parking Layout': 'Diseño de Estacionamientos',
       'Search tools, plans, Revit, MCP...': 'Buscar herramientas, planos, Revit, MCP...',
       'Empirical testing at the frontier of spatial reasoning.': 'Pruebas empíricas en la frontera del razonamiento espacial.',
       'Style': 'Estilo',
@@ -373,20 +375,23 @@ const { className = '' } = Astro.props;
         const orig = originalTextNodes.get(node);
         const origTrim = orig.trim();
 
-        if (targetLang === pageLang) {
-          // Restore original text if matches page's native language
-          if (node.nodeValue !== orig) node.nodeValue = orig;
-          continue;
-        }
-
-        // Normalize whitespace for lookup
+        // Normalize whitespace for lookup (handles mixed ES/EN source text on any page)
         const norm = origTrim.replace(/\s+/g, ' ');
         if (dict[norm]) {
           const lead = raw.match(/^\s*/)[0];
           const trail = raw.match(/\s*$/)[0];
           node.nodeValue = lead + dict[norm] + trail;
+        } else if (targetLang === pageLang && node.nodeValue !== orig) {
+          node.nodeValue = orig;
         }
       }
+
+      // Translate explicit bilingual elements ([data-en][data-es]) globally
+      const langAttr = targetLang === 'es' ? 'data-es' : 'data-en';
+      document.querySelectorAll('[data-en][data-es]').forEach((el) => {
+        const val = el.getAttribute(langAttr);
+        if (val !== null && el.textContent !== val) el.textContent = val;
+      });
 
       // Translate input/textarea placeholders
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
@@ -394,13 +399,11 @@ const { className = '' } = Astro.props;
           originalPlaceholders.set(el, el.getAttribute('placeholder') || '');
         }
         const origPh = originalPlaceholders.get(el);
-        if (targetLang === pageLang) {
-          if (el.getAttribute('placeholder') !== origPh) el.setAttribute('placeholder', origPh);
-          return;
-        }
         const normPh = origPh.trim().replace(/\s+/g, ' ');
         if (dict[normPh]) {
           el.setAttribute('placeholder', dict[normPh]);
+        } else if (targetLang === pageLang && el.getAttribute('placeholder') !== origPh) {
+          el.setAttribute('placeholder', origPh);
         }
       });
 

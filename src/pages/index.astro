@@ -17,6 +17,8 @@ const manifestoNote = notes[0];
 const allPublications = [
   ...experiments.map(p => ({
     title: p.data.title,
+    titleEs: p.data.titleEs || p.data.title,
+    titleEn: p.data.titleEn || p.data.title,
     category: 'Experiments',
     status: p.data.status || 'Published',
     url: `/experiments/${p.id}`,
@@ -29,6 +31,8 @@ const allPublications = [
   })),
   ...work.map(p => ({
     title: p.data.title,
+    titleEs: p.data.titleEs || p.data.title,
+    titleEn: p.data.titleEn || p.data.title,
     category: 'Tools',
     status: p.data.status || 'Prototype',
     url: `/work/${p.id}`,
@@ -41,6 +45,8 @@ const allPublications = [
   })),
   ...resources.map(p => ({
     title: p.data.title,
+    titleEs: p.data.titleEs || p.data.title,
+    titleEn: p.data.titleEn || p.data.title,
     category: 'Workflows',
     status: p.data.status || 'Available',
     url: `/resources/${p.id}`,
@@ -1400,7 +1406,7 @@ const topicOptions = Array.from(
                     data-topics={pub.topics.join('|')}
                     data-search={pub.searchBlob}
                   >
-                    <span>{pub.title}</span>
+                    <span data-en={pub.titleEn} data-es={pub.titleEs}>{pub.title}</span>
                     <span class="pub-row-cat">{pub.category}</span>
                     <span class="pub-row-status">{pub.topics[0] || pub.status}</span>
                     <span class="pub-row-dl mono" data-dl-slug={pub.slug} data-dl-base={pub.downloads}>&darr; <span class="dl-count">{pub.downloads}</span></span>
@@ -1472,7 +1478,7 @@ const topicOptions = Array.from(
                       data-topics={pub.topics.join('|')}
                       data-search={pub.searchBlob}
                     >
-                      <span class="sticky-result-title">{pub.title}</span>
+                      <span class="sticky-result-title" data-en={pub.titleEn} data-es={pub.titleEs}>{pub.title}</span>
                       <span class="sticky-result-cat">{pub.category} &middot; &darr; {pub.downloads}</span>
                     </a>
                   ))}
